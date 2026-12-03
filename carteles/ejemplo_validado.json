@@ -1,0 +1,26 @@
+{
+  "instalacion": "NAVE EJEMPLO – CLIENTE DE EJEMPLO",
+  "referencia": "EJEMPLO-001",
+  "suministrador": "SUMINISTRADOR DE EJEMPLO",
+  "fecha": "2026-11-25",
+  "niveles": 4,
+  "alturas_nivel_mm": [
+    1500,
+    3000,
+    4500,
+    6000
+  ],
+  "carga_nivel_kg": [
+    2700,
+    2700,
+    2700,
+    2700
+  ],
+  "carga_bastidor_kg": 10800,
+  "unidad_carga": "Palet 1200 x 800 mm",
+  "fuente_cargas": "DATOS DE EJEMPLO – NO USAR EN INSTALACIONES REALES",
+  "validado_por": "NOMBRE APELLIDOS (EJEMPLO)",
+  "fecha_validacion": "2026-11-25",
+  "configuracion_comprobada_en_nave": true,
+  "fuente_cargas_tipo": "documentacion_fabricante"
+}

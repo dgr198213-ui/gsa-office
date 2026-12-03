@@ -1,0 +1,15 @@
+{
+  "cliente": "CLIENTE DE EJEMPLO",
+  "referencia": "EJEMPLO-001",
+  "fecha": "2026-11-24",
+  "estanterias": [
+    { "id": "1", "x": 0, "y": 0, "modulos": 6, "largo_modulo": 2700, "fondo": 1100, "doble": false, "niveles": 4,
+      "danos": [
+        { "modulo": 3, "nivel_riesgo": "ambar", "elemento": "puntal", "foto": "IMG_0101.jpg" },
+        { "modulo": 5, "nivel_riesgo": "verde", "elemento": "larguero", "foto": "IMG_0104.jpg" }
+      ] },
+    { "id": "2", "x": 0, "y": 4000, "modulos": 6, "largo_modulo": 2700, "fondo": 1100, "doble": true, "niveles": 4,
+      "danos": [ { "modulo": 2, "nivel_riesgo": "rojo", "elemento": "puntal", "foto": "IMG_0110.jpg" } ] },
+    { "id": "3", "x": 0, "y": 9500, "modulos": 4, "largo_modulo": 2700, "fondo": 1100, "doble": false, "niveles": 5, "danos": [] }
+  ]
+}
