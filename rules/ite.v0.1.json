@@ -1,0 +1,344 @@
+{
+  "version": "0.2.1",
+  "reglas": [
+    {
+      "id": "ITE-001",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "9.5.1",
+      "titulo": "Método de medición de daños en puntales y celosías",
+      "texto": "Solo vale para dobleces generales de un elemento. Se mide con una regla de 1,0 m apoyada en el lado cóncavo, con el daño lo más centrado posible. No aplica a daños puntuales (abolladuras, desgarros, grietas). Dobleces localizados en menos de 1 m se prorratean. Los elementos con desgarros o grietas siempre se reponen.",
+      "aplica_a": [
+        "puntal",
+        "celosía",
+        "diagonal",
+        "horizontal"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar",
+      "notas": "Fuente leída del texto de la norma; pendiente de contraste humano."
+    },
+    {
+      "id": "ITE-002",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "9.5.1 b)",
+      "titulo": "Puntal doblado en la dirección de los vanos de largueros: límite 5,0 mm",
+      "texto": "Separación máxima admisible entre puntal y regla de 1,0 m: 5,0 mm. Superarla sale del nivel verde.",
+      "aplica_a": [
+        "puntal"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar"
+    },
+    {
+      "id": "ITE-003",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "9.5.1 c)",
+      "titulo": "Puntal doblado en el plano de la celosía del bastidor: límite 3,0 mm",
+      "texto": "Separación máxima admisible entre puntal y regla de 1,0 m: 3,0 mm. Superarla sale del nivel verde.",
+      "aplica_a": [
+        "puntal",
+        "bastidor"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar"
+    },
+    {
+      "id": "ITE-004",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "9.5.1 d)",
+      "titulo": "Puntal doblado en ambas direcciones",
+      "texto": "Se evalúa cada dirección por separado y se respetan los límites de 5,0 mm y 3,0 mm.",
+      "aplica_a": [
+        "puntal"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar"
+    },
+    {
+      "id": "ITE-005",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "9.5.1 e)",
+      "titulo": "Elementos de celosía doblados: límite 10,0 mm sobre 1,0 m",
+      "texto": "En cualquier plano, la separación entre la regla y el elemento no debe superar 10,0 mm sobre un tramo de 1,0 m, prorrateado en celosías más cortas.",
+      "aplica_a": [
+        "celosía",
+        "diagonal",
+        "horizontal"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar"
+    },
+    {
+      "id": "ITE-006",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "9.5.2",
+      "titulo": "Nivel VERDE: sin superar los límites",
+      "texto": "No se superan los límites de medición. No hace falta reducir la capacidad ni reparar. El componente se marca como válido hasta la siguiente inspección general y se identifica para reexaminarlo en inspecciones futuras.",
+      "aplica_a": [
+        "puntal",
+        "celosía",
+        "bastidor"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar"
+    },
+    {
+      "id": "ITE-007",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "9.5.3",
+      "titulo": "Riesgo ÁMBAR: límites superados en factor menor de 2",
+      "texto": "Hay que sustituir los componentes dañados. Una vez retirada la carga del componente, no se vuelve a cargar hasta reparar. El usuario debe poder aislar la estantería. Si no se repara en 4 semanas desde la calificación, pasa a riesgo rojo.",
+      "aplica_a": [
+        "puntal",
+        "celosía",
+        "bastidor"
+      ],
+      "severidad": "grave",
+      "estado": "sin_verificar",
+      "notas": "Severidad asignada por el catálogo, no por la norma: pendiente de criterio GSA."
+    },
+    {
+      "id": "ITE-008",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "9.5.4",
+      "titulo": "Riesgo ROJO: límites superados en factor igual o mayor de 2",
+      "texto": "Nivel crítico. La zona de la estantería se descarga y se aísla de inmediato, y no se usa hasta reparar (normalmente sustituyendo el componente). La norma cita el ejemplo de descargar un módulo en presencia del inspector y acordonarlo.",
+      "aplica_a": [
+        "puntal",
+        "celosía",
+        "bastidor"
+      ],
+      "severidad": "critica",
+      "estado": "sin_verificar",
+      "notas": "Severidad asignada por el catálogo, no por la norma: pendiente de criterio GSA."
+    },
+    {
+      "id": "ITE-009",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "9.6 a)",
+      "titulo": "Larguero: deformación vertical residual mayor del 20%",
+      "texto": "La deformación vertical residual por sobrecarga accidental no debe superar el 20% de la deformación normal bajo carga total admisible. Si la supera, se descarga el larguero y se pide asesoramiento a un experto del proveedor. La flecha normal elástica llega hasta luz/200.",
+      "aplica_a": [
+        "larguero"
+      ],
+      "severidad": "grave",
+      "estado": "sin_verificar",
+      "notas": "Severidad asignada por el catálogo, no por la norma: pendiente de criterio GSA."
+    },
+    {
+      "id": "ITE-010",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "9.6 b)",
+      "titulo": "Larguero: deformación lateral residual mayor del 50%",
+      "texto": "La deformación lateral residual, medida en el borde superior o inferior, no debe superar el 50% de la flecha bajo carga total admisible. Si la supera, se descarga y se consulta al proveedor.",
+      "aplica_a": [
+        "larguero"
+      ],
+      "severidad": "grave",
+      "estado": "sin_verificar",
+      "notas": "Severidad asignada por el catálogo, no por la norma: pendiente de criterio GSA."
+    },
+    {
+      "id": "ITE-011",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "9.6 c)",
+      "titulo": "Conectores de larguero con deformación visible",
+      "texto": "Los conectores con cualquier deformación visible evidente se descargan y se consulta a un experto del proveedor.",
+      "aplica_a": [
+        "larguero",
+        "conector"
+      ],
+      "severidad": "grave",
+      "estado": "sin_verificar",
+      "notas": "Severidad asignada por el catálogo, no por la norma: pendiente de criterio GSA."
+    },
+    {
+      "id": "ITE-012",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "9.6 d)",
+      "titulo": "Soldadura larguero-conector con indicio de grieta",
+      "texto": "Las conexiones soldadas no deben mostrar ningún indicio de grieta. Con cualquier indicio, se descarga y se consulta al proveedor.",
+      "aplica_a": [
+        "larguero",
+        "conector"
+      ],
+      "severidad": "grave",
+      "estado": "sin_verificar",
+      "notas": "Severidad asignada por el catálogo, no por la norma: pendiente de criterio GSA."
+    },
+    {
+      "id": "ITE-013",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "9.4.7",
+      "titulo": "Clavijas de seguridad de los conectores de largueros",
+      "texto": "Se comprueba su presencia en inspecciones y reparaciones. Si faltan, se reponen de inmediato. Debe haber stock de clavijas de recambio en el almacén.",
+      "aplica_a": [
+        "clavija",
+        "larguero",
+        "conector"
+      ],
+      "severidad": "grave",
+      "estado": "sin_verificar",
+      "notas": "Severidad asignada por el catálogo, no por la norma: pendiente de criterio GSA."
+    },
+    {
+      "id": "ITE-014",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "9.4.8",
+      "titulo": "Verticalidad de puntales de bastidor bajo carga",
+      "texto": "En instalaciones de carga manual y con carretillas, la falta de verticalidad bajo carga no debe pasar de 1/200. Si lo supera, se consulta al proveedor para revisar el diseño. En sistemas automatizados o de pasillo estrecho el límite es mucho menor.",
+      "aplica_a": [
+        "puntal",
+        "bastidor"
+      ],
+      "severidad": "grave",
+      "estado": "sin_verificar",
+      "notas": "Severidad asignada por el catálogo, no por la norma: pendiente de criterio GSA."
+    },
+    {
+      "id": "ITE-015",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "9.4.2.2",
+      "titulo": "Inspecciones visuales periódicas",
+      "texto": "La persona responsable (PRSES) asegura inspecciones semanales u otros intervalos regulares según evaluación de riesgos, y guarda registro.",
+      "aplica_a": [
+        "instalación"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar"
+    },
+    {
+      "id": "ITE-016",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "9.4.2.3",
+      "titulo": "Inspección por experto: intervalo máximo de 12 meses",
+      "texto": "Una persona técnicamente competente inspecciona a intervalos de no más de 12 meses y entrega informe escrito a la PRSES con observaciones y acciones propuestas.",
+      "aplica_a": [
+        "instalación"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar"
+    },
+    {
+      "id": "ITE-017",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "9.7.1",
+      "titulo": "Reparación de elementos dañados",
+      "texto": "No se permiten reparaciones de elementos dañados salvo autorización del proveedor del equipo. La norma recomienda sustituir mejor que reparar.",
+      "aplica_a": [
+        "puntal",
+        "larguero",
+        "celosía"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar"
+    },
+    {
+      "id": "ITE-018",
+      "norma": "UNE-EN 15635:2010",
+      "apartado": "10",
+      "titulo": "Cambios que obligan a revisar la seguridad de las operaciones",
+      "texto": "Cambios en carretilla, método de manipulación o tipo de paleta, tipo de mercancía, peso o tamaño de unidades de carga, cargas salientes, aumento de daños, personal u operativa obligan a una revisión de seguridad, con análisis de riesgos al menos anual.",
+      "aplica_a": [
+        "instalación"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar"
+    },
+    {
+      "id": "ITE-019",
+      "norma": "UNE 58014:2012",
+      "apartado": "6 y 8.4",
+      "titulo": "Inspección por experto obligatoria para validar el uso",
+      "texto": "En equipos de más de un año de antigüedad, o usados, la validación para el uso exige la inspección por un experto. La tabla 1 de la norma indica qué validaciones (estática, montaje, documental) exige cada situación.",
+      "aplica_a": [
+        "instalación"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar",
+      "notas": "Ver herramienta validaciones_requeridas (Tabla 1)."
+    },
+    {
+      "id": "ITE-020",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "4 Diseño",
+      "titulo": "Protección de puntal",
+      "texto": "Se instala en puntales de intersecciones con pasillos de circulación, túneles o áreas de expedición. Altura mínima 400 mm. Debe absorber como mínimo 400 Nm por impacto entre 100 y 400 mm de altura, sin dañar el puntal al deformarse.",
+      "aplica_a": [
+        "protección de puntal",
+        "puntal"
+      ],
+      "severidad": "grave",
+      "estado": "sin_verificar",
+      "notas": "Severidad asignada por el catálogo, no por la norma: pendiente de criterio GSA. NTP: guía técnica, no norma."
+    },
+    {
+      "id": "ITE-021",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "4 Diseño",
+      "titulo": "Clavijas de seguridad: resistencia al desenganche de 5 kN",
+      "texto": "Cada conector de larguero lleva clavija diseñada para soportar una carga accidental vertical ascendente de 5 kN.",
+      "aplica_a": [
+        "clavija",
+        "conector"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar",
+      "notas": "NTP: guía técnica, no norma."
+    },
+    {
+      "id": "ITE-022",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "6 Identificación de las prestaciones",
+      "titulo": "Carteles de cargas máximas",
+      "texto": "Se colocan carteles visibles, preferiblemente en las cabeceras, con cargas máximas por nivel y por bastidor, su distribución y la separación entre niveles. Con varias configuraciones, deben poder identificarse las prestaciones de cada estantería.",
+      "aplica_a": [
+        "cartel",
+        "cabecera"
+      ],
+      "severidad": "grave",
+      "estado": "sin_verificar",
+      "notas": "Severidad asignada por el catálogo, no por la norma: pendiente de criterio GSA. NTP: guía técnica, no norma."
+    },
+    {
+      "id": "ITE-023",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "6 Modificación de las estanterías",
+      "titulo": "Modificaciones: recálculo y aprobación por escrito",
+      "texto": "Cualquier cambio de configuración o elementos obliga a recalcular y aprobar las nuevas condiciones de uso por la empresa responsable del diseño, con confirmación escrita. Las modificaciones se hacen con la estantería vacía y por personal cualificado.",
+      "aplica_a": [
+        "instalación"
+      ],
+      "severidad": "grave",
+      "estado": "sin_verificar",
+      "notas": "Severidad asignada por el catálogo, no por la norma: pendiente de criterio GSA. NTP: guía técnica, no norma."
+    },
+    {
+      "id": "ITE-024",
+      "norma": "NTP 618 (INSHT)",
+      "apartado": "Largueros",
+      "titulo": "Larguero: deformación lateral residual 40% (SUPERADA)",
+      "texto": "La NTP 618 daba un 40% para la deformación lateral residual del larguero. La NTP 852 y la UNE-EN 15635 (9.6 b) usan 50%. No aplicar este valor.",
+      "aplica_a": [
+        "larguero"
+      ],
+      "severidad": "informativa",
+      "estado": "obsoleta",
+      "notas": "Sustituida por NTP 852. Tampoco usar de la NTP 618 la prolongación de escalas (1 m / 0,5 m): la NTP 852 dice 500 mm / 100 mm."
+    },
+    {
+      "id": "ITE-025",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "7 Bastidores",
+      "titulo": "Bastidor con pliegues, desgarros o dobleces: riesgo rojo",
+      "texto": "Si se observan pliegues, desgarros o dobleces en el bastidor, se considera inutilizado cualquiera que sea la flecha medida, y se califica como riesgo rojo.",
+      "aplica_a": [
+        "bastidor",
+        "puntal"
+      ],
+      "severidad": "critica",
+      "estado": "sin_verificar",
+      "notas": "Severidad asignada por el catálogo salvo el rojo, que viene de la NTP. NTP: guía técnica, no norma. Contrastar con UNE-EN 15635 9.5."
+    }
+  ]
+}

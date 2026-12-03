@@ -1,0 +1,26 @@
+{
+  "version": "2.0",
+  "metadatos": { "id": "EJEMPLO-ALM-01", "referencia": "EJEMPLO-001", "fecha_levantamiento": "2026-11-29", "unidades": "mm", "estado_revision": "borrador_croquis" },
+  "nave": {
+    "largo_mm": { "valor": 40000, "fuente": "croquis" },
+    "ancho_mm": { "valor": 18000, "fuente": "croquis" },
+    "altura_libre_min_mm": { "valor": null, "fuente": "pendiente" },
+    "pilares": [{ "id": "P1", "x": 8000, "y": 6000, "ancho_mm": 400, "fondo_mm": 400 }]
+  },
+  "filas": [
+    {
+      "id": "EST-A", "tipo_sistema": "convencional_paletizada",
+      "fabricante": { "valor": null, "fuente": "pendiente" }, "serie_o_modelo": { "valor": null, "fuente": "pendiente" },
+      "x": 3000, "y": 2500, "orientacion_grados": 0, "doble": false,
+      "modulos": { "valor": 5, "fuente": "croquis" }, "largo_modulo_mm": { "valor": 2700, "fuente": "croquis" },
+      "fondo_bastidor_mm": { "valor": 1100, "fuente": "croquis" }, "niveles": { "valor": 4, "fuente": "croquis" },
+      "alturas_largueros_mm": { "valor": [1500, 3000, 4500, 6000], "fuente": "medicion_campo" },
+      "altura_total_mm": { "valor": null, "fuente": "pendiente" },
+      "placa": { "estado": "ausente" },
+      "protecciones": { "protector_puntal": "presente", "clavijas_seguridad": "no_comprobado", "malla_o_panel_trasero": "ausente", "carteles_de_carga": "ausente" },
+      "hallazgos": [{ "modulo": 3, "elemento": "puntal", "tipo": "deformacion", "direccion": "vano", "desviacion_mm": 6, "foto": { "archivo": "IMG_0101.jpg", "hora": "10:08" } }]
+    }
+  ],
+  "pasillos": [{ "id": "PAS-01", "tipo": "trabajo", "circulacion": "unica", "entre_filas": ["EST-A"], "ancho_mm": { "valor": 2900, "fuente": "croquis" }, "ancho_max_equipo_o_carga_mm": { "valor": null, "fuente": "pendiente" } }],
+  "cadenas_cotas": [{ "id": "X1", "eje": "x", "tramos": [{ "etiqueta": "pared a EST-A", "mm": 3000 }, { "etiqueta": "EST-A", "mm": 13500 }, { "etiqueta": "EST-A a pared", "mm": 23500 }], "total_medido_mm": 40000 }]
+}

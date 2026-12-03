@@ -1,0 +1,15 @@
+node_modules
+.next
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+# Las normas UNE tienen copyright: NUNCA al repo
+normas/
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+# Resultados de pruebas de modelos con datos locales
+evals/resultados/*.json
