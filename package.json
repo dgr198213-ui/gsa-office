@@ -23,15 +23,14 @@
     "doctor": "tsx scripts/doctor.ts"
   },
   "dependencies": {
-    "@ai-sdk/react": "^2.0.0",
+    "@ai-sdk/react": "3.0.345",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "ai": "^5.0.0",
+    "ai": "6.0.342",
     "exifr": "^7.1.3",
     "next": "^15.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "zod": "^3.25.0",
-    "zod-to-json-schema": "^3.25.2"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
@@ -40,5 +39,10 @@
     "typescript": "^5.6.0",
     "vitest": "^3.0.0",
     "xlsx": "^0.18.5"
+  },
+  "overrides": {
+    "next@^15.0.0": {
+      "postcss": "8.5.34"
+    }
   }
 }

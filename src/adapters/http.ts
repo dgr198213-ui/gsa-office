@@ -1,12 +1,12 @@
 import { createServer, type Server } from "node:http";
-import { zodToJsonSchema } from "zod-to-json-schema";
+import { z } from "zod";
 import { HERRAMIENTAS, ejecutarHerramienta } from "../core/registry";
 
 export const toolsJsonSchema = () =>
   HERRAMIENTAS.map((h) => ({
     name: h.name,
     description: h.description,
-    inputSchema: zodToJsonSchema(h.inputSchema, { target: "jsonSchema7", $refStrategy: "none" }),
+    inputSchema: z.toJSONSchema(h.inputSchema, { target: "draft-07", reused: "inline" }),
   }));
 
 /** Formato "tools" de las APIs compatibles con OpenAI (OpenAI, Ollama, llama.cpp server, LM Studio, vLLM...). */

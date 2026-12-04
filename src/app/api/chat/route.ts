@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   const result = streamText({
     model: process.env.AGENT_MODEL ?? "anthropic/claude-sonnet-4.5",
     system: SYSTEM_PROMPT,
-    messages: convertToModelMessages(messages),
+    messages: await convertToModelMessages(messages),
     tools,
     stopWhen: stepCountIs(5),
     temperature: 0,
