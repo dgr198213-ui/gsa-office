@@ -28,6 +28,8 @@ export function compararConfiguracion(
 ): ResultadoConfiguracion {
   if (!Number.isFinite(toleranciaMm) || toleranciaMm < 0) throw new Error("toleranciaMm debe ser un número >= 0 fijado por el inspector");
   if (observada.alturas_mm.length !== observada.niveles) throw new Error("observada: alturas_mm no coincide con niveles");
+  if (observada.alturas_mm.some((h) => !Number.isFinite(h) || h <= 0)) throw new Error("observada: todas las alturas deben ser números finitos positivos");
+  if (placa?.alturas_mm.some((h) => !Number.isFinite(h) || h <= 0)) throw new Error("placa: todas las alturas deben ser números finitos positivos");
 
   if (placa === null) {
     return {
@@ -40,8 +42,15 @@ export function compararConfiguracion(
   }
 
   const dif: string[] = [];
-  if (placa.niveles !== observada.niveles) dif.push(`Niveles: placa ${placa.niveles}, observado ${observada.niveles}`);
-  else {
+  if (placa.niveles !== observada.niveles) {
+    dif.push(`Niveles: placa ${placa.niveles}, observado ${observada.niveles}`);
+  }
+  if (placa.alturas_mm.length !== placa.niveles) {
+    dif.push(`Alturas declaradas incompletas o inconsistentes: la placa declara ${placa.niveles} niveles, pero contiene ${placa.alturas_mm.length} alturas`);
+  }
+
+  // Evita comparar entradas inexistentes y obtener NaN, que no activa d > tolerancia.
+  if (placa.alturas_mm.length === placa.niveles && placa.niveles === observada.niveles) {
     placa.alturas_mm.forEach((h, i) => {
       const d = Math.abs(h - observada.alturas_mm[i]);
       if (d > toleranciaMm) dif.push(`Nivel ${i + 1}: placa ${h} mm, observado ${observada.alturas_mm[i]} mm (diferencia ${d} mm)`);

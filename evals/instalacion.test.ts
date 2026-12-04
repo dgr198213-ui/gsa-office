@@ -23,6 +23,26 @@ describe("esquema de instalación v2 (convencional)", () => {
     const p = structuredClone(ejemplo); p.pasillos[0].entre_filas = ["NO-EXISTE"];
     expect(() => Instalacion.parse(p)).toThrow(/inexistente/);
   });
+  it("rechaza alturas infinitas o no positivas en placa y medición observada", () => {
+    const placaInfinita = structuredClone(ejemplo);
+    placaInfinita.filas[0].placa = { estado: "no_comprobada", declarada: { niveles: 4, alturas_mm: [1500, 3000, 4500, Infinity] } };
+    expect(Instalacion.safeParse(placaInfinita).success).toBe(false);
+
+    const observadaInfinita = structuredClone(ejemplo);
+    observadaInfinita.filas[0].alturas_largueros_mm.valor[0] = Infinity;
+    expect(Instalacion.safeParse(observadaInfinita).success).toBe(false);
+
+    const observadaCero = structuredClone(ejemplo);
+    observadaCero.filas[0].alturas_largueros_mm.valor[0] = 0;
+    expect(Instalacion.safeParse(observadaCero).success).toBe(false);
+  });
+  it("contrasta el número de alturas observadas con los niveles declarados cuando ambos se conocen", () => {
+    const inconsistente = structuredClone(ejemplo);
+    inconsistente.filas[0].alturas_largueros_mm.valor.pop();
+    const r = Instalacion.safeParse(inconsistente);
+    expect(r.success).toBe(false);
+    if (!r.success) expect(r.error.issues.some((x) => x.path.join(".").includes("alturas_largueros_mm.valor"))).toBe(true);
+  });
 });
 
 describe("pendientes automáticos", () => {

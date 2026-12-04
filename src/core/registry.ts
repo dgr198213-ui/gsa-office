@@ -24,7 +24,12 @@ export interface Herramienta<S extends z.ZodObject<z.ZodRawShape> = z.ZodObject<
 
 const def = <S extends z.ZodObject<z.ZodRawShape>>(h: Herramienta<S>) => h;
 
-const config = z.object({ niveles: z.number().int().min(1), alturas_mm: z.array(z.number().positive()) });
+const config = z.object({ niveles: z.number().int().min(1), alturas_mm: z.array(z.number().finite().positive()) });
+const configObservada = config.superRefine((c, ctx) => {
+  if (c.alturas_mm.length !== c.niveles) {
+    ctx.addIssue({ code: "custom", path: ["alturas_mm"], message: "El número de alturas observadas debe coincidir con los niveles" });
+  }
+});
 
 export const HERRAMIENTAS = [
   def({
@@ -63,7 +68,7 @@ export const HERRAMIENTAS = [
     inputSchema: z.object({
       placa: config.nullable(),
       placa_legible: z.boolean().optional(),
-      observada: config,
+      observada: configObservada,
       tolerancia_mm: z.number().min(0).describe("Criterio del inspector; no la inventes"),
     }),
     execute: ({ placa, placa_legible, observada, tolerancia_mm }) =>

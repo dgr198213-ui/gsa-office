@@ -25,6 +25,20 @@ describe("núcleo", () => {
     const b = await ejecutarHerramienta("validaciones_requeridas", { situacion: 4, mas_de_un_anio: true });
     expect(a).toEqual(b);
   });
+  it("exige alturas completas en la observación y trata alturas incompletas de placa como discrepancia", async () => {
+    const placaIncompleta = { niveles: 4, alturas_mm: [1500, 3000, 4500] };
+    const observadaCompleta = { niveles: 4, alturas_mm: [1500, 3000, 4500, 6000] };
+    const discrepancia = await ejecutarHerramienta("comparar_placa_con_nave", {
+      placa: placaIncompleta, observada: observadaCompleta, tolerancia_mm: 20,
+    });
+    expect(discrepancia.ok).toBe(true);
+    if (discrepancia.ok) expect(discrepancia.result).toMatchObject({ estado: "no_coincide", cargasAplicables: false });
+
+    const observadaIncompleta = await ejecutarHerramienta("comparar_placa_con_nave", {
+      placa: null, observada: { niveles: 4, alturas_mm: [1500, 3000, 4500] }, tolerancia_mm: 20,
+    });
+    expect(observadaIncompleta.ok).toBe(false);
+  });
 });
 
 describe("MCP", () => {

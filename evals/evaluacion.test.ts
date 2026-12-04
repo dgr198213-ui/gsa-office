@@ -16,6 +16,7 @@ describe("evaluación de instalación", () => {
   it("placa declarada con 4 niveles y 5 observados: no coincide, pide validaciones UNE 58014 y cita ITE-023", () => {
     const e = base(); const f = e.filas[0];
     f.alturas_largueros_mm = { valor: [1500, 3000, 4500, 6000, 7500], fuente: "medicion_campo" };
+    f.niveles = { valor: 5, fuente: "medicion_campo" };
     f.placa = { estado: "no_comprobada", declarada: { niveles: 4, alturas_mm: [1500, 3000, 4500, 6000] } };
     const r = evaluarInstalacion(Instalacion.parse(e), 20);
     expect(r.filas[0].placa.estado).toBe("no_coincide");
@@ -38,6 +39,80 @@ describe("evaluación de instalación", () => {
     const e = base(); e.filas[0].hallazgos.push({ modulo: 1, elemento: "clavija", tipo: "ausencia" });
     const r = evaluarInstalacion(Instalacion.parse(e), 20);
     expect(r.bloqueos.join()).toContain("inconsistencia");
+  });
+  it("una placa ilegible no habilita cargas aunque conserve datos declarados coincidentes", () => {
+    const e = base();
+    const f = e.filas[0];
+    f.placa = {
+      estado: "ilegible",
+      declarada: { niveles: 4, alturas_mm: [1500, 3000, 4500, 6000] },
+    };
+    const r = evaluarInstalacion(Instalacion.parse(e), 20);
+    expect(r.filas[0].placa.estado).toBe("ilegible");
+    expect(r.filas[0].placa.cargasAplicables).toBe(false);
+  });
+  it("rechaza hallazgos asociados a módulos inexistentes", () => {
+    const e = base();
+    e.filas[0].hallazgos[0].modulo = 99;
+    const r = Instalacion.safeParse(e);
+    expect(r.success).toBe(false);
+    if (!r.success) expect(r.error.issues.some((x) => x.path.join(".").includes("hallazgos.0.modulo"))).toBe(true);
+  });
+  it("rechaza hallazgos asociados a niveles superiores a los declarados", () => {
+    const e = base();
+    e.filas[0].hallazgos[0].nivel = 5;
+    const r = Instalacion.safeParse(e);
+    expect(r.success).toBe(false);
+    if (!r.success) expect(r.error.issues.some((x) => x.path.join(".").includes("hallazgos.0.nivel"))).toBe(true);
+  });
+  it("mantiene el nivel 0 como ubicación válida cuando el recuento es conocido", () => {
+    const e = base();
+    e.filas[0].hallazgos[0].nivel = 0;
+    const r = evaluarInstalacion(Instalacion.parse(e), 20);
+    expect(r.filas[0].hallazgos[0].hallazgo.nivel).toBe(0);
+    expect(r.filas[0].hallazgos[0].ubicacion_verificada).toBe(true);
+    expect(r.filas[0].hallazgos[0].estado_ubicacion).toBe("verificada");
+  });
+  it("sin nivel indicado, conserva el hallazgo y deja su ubicación parcial y pendiente", () => {
+    const e = base();
+    const r = evaluarInstalacion(Instalacion.parse(e), 20);
+    expect(r.filas[0].hallazgos[0].hallazgo.nivel).toBeUndefined();
+    expect(r.filas[0].hallazgos[0].ubicacion_verificada).toBe(false);
+    expect(r.filas[0].hallazgos[0].estado_ubicacion).toBe("parcial");
+    expect(r.pendientes.join(" ")).toContain("no se indicó nivel; la ubicación vertical queda pendiente de verificar");
+  });
+  it("conserva el hallazgo pero marca su módulo pendiente cuando se desconoce el total de módulos", () => {
+    const e = base();
+    e.filas[0].modulos.valor = null;
+    const r = evaluarInstalacion(Instalacion.parse(e), 20);
+    expect(r.filas[0].hallazgos[0].hallazgo.modulo).toBe(3);
+    expect(r.filas[0].hallazgos[0].ubicacion_verificada).toBe(false);
+    expect(r.filas[0].hallazgos[0].estado_ubicacion).toBe("pendiente");
+    expect(r.pendientes.join(" ")).toContain("asociación queda pendiente de verificar porque se desconoce el total de módulos");
+  });
+  it("conserva el nivel indicado pero marca la asociación pendiente cuando se desconoce el total de niveles", () => {
+    const e = base();
+    e.filas[0].niveles.valor = null;
+    e.filas[0].hallazgos[0].nivel = 0;
+    const r = evaluarInstalacion(Instalacion.parse(e), 20);
+    expect(r.filas[0].hallazgos[0].hallazgo.nivel).toBe(0);
+    expect(r.filas[0].hallazgos[0].ubicacion_verificada).toBe(false);
+    expect(r.filas[0].hallazgos[0].estado_ubicacion).toBe("parcial");
+    expect(r.pendientes.join(" ")).toContain("asociación queda pendiente de verificar porque se desconoce el total de niveles");
+  });
+  it("una placa ausente o ilegible prevalece aunque haya datos declarados o falten alturas observadas", () => {
+    const ausente = base();
+    ausente.filas[0].placa = { estado: "ausente", declarada: { niveles: 4, alturas_mm: [1500, 3000, 4500, 6000] } };
+    const rAusente = evaluarInstalacion(Instalacion.parse(ausente), 20);
+    expect(rAusente.filas[0].placa.estado).toBe("ausente");
+    expect(rAusente.filas[0].placa.cargasAplicables).toBe(false);
+
+    const ilegible = base();
+    ilegible.filas[0].placa = { estado: "ilegible", declarada: { niveles: 4, alturas_mm: [1500, 3000, 4500, 6000] } };
+    ilegible.filas[0].alturas_largueros_mm.valor = null;
+    const rIlegible = evaluarInstalacion(Instalacion.parse(ilegible), 20);
+    expect(rIlegible.filas[0].placa.estado).toBe("ilegible");
+    expect(rIlegible.filas[0].placa.cargasAplicables).toBe(false);
   });
   it("no duplica el aviso del fabricante pendiente", () => {
     const r = evaluarInstalacion(Instalacion.parse(base()), 20);

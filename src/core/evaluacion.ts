@@ -34,16 +34,27 @@ export function evaluarInstalacion(inst: Instalacion, toleranciaMm: number) {
   const bloqueos: string[] = [];
 
   const filas = inst.filas.map((f) => {
-    const hallazgos = f.hallazgos.map((h) => ({ hallazgo: h, clasificacion: clasificarHallazgo(h) }));
+    const hallazgos = f.hallazgos.map((h) => {
+      const moduloVerificado = f.modulos.valor !== null;
+      const nivelVerificado = f.niveles.valor !== null && h.nivel !== undefined;
+      const ubicacionVerificada = moduloVerificado && nivelVerificado;
+      return {
+        hallazgo: h,
+        clasificacion: clasificarHallazgo(h),
+        ubicacion_verificada: ubicacionVerificada,
+        estado_ubicacion: ubicacionVerificada ? "verificada" as const : moduloVerificado || nivelVerificado ? "parcial" as const : "pendiente" as const,
+      };
+    });
     hallazgos.forEach((x) => x.clasificacion.reglas.forEach((r) => citadas.add(r)));
     const peor = hallazgos.length ? hallazgos.reduce((a, b) => (RANGO[b.clasificacion.nivel] > RANGO[a.clasificacion.nivel] ? b : a)).clasificacion.nivel : null;
 
     const alturas = f.alturas_largueros_mm.valor;
     let placa;
-    if (f.placa.declarada && alturas) {
-      placa = compararConfiguracion(f.placa.declarada, { niveles: alturas.length, alturas_mm: alturas }, toleranciaMm);
-    } else if (f.placa.estado === "ausente" || f.placa.estado === "ilegible") {
+    // El estado observado prevalece: una placa ausente o ilegible nunca habilita cargas.
+    if (f.placa.estado === "ausente" || f.placa.estado === "ilegible") {
       placa = compararConfiguracion(null, { niveles: alturas?.length ?? 1, alturas_mm: alturas ?? [1] }, toleranciaMm, f.placa.estado !== "ilegible");
+    } else if (f.placa.declarada && alturas) {
+      placa = compararConfiguracion(f.placa.declarada, { niveles: alturas.length, alturas_mm: alturas }, toleranciaMm);
     } else {
       placa = { estado: "no_comprobada" as const, cargasAplicables: false, diferencias: [], accion: "Comprobar la placa y medir las alturas de los largueros.", referencias: [] as string[] };
     }

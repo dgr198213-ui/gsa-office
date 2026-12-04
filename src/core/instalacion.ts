@@ -10,6 +10,7 @@ export type Fuente = z.infer<typeof Fuente>;
 
 const dato = <T extends z.ZodTypeAny>(t: T) => z.object({ valor: t.nullable(), fuente: Fuente });
 const Presencia = z.enum(["presente", "ausente", "no_comprobado"]);
+const alturaPositivaFinita = z.number().finite().positive();
 
 export const Hallazgo = z.object({
   modulo: z.number().int().min(1),
@@ -32,7 +33,7 @@ export const Placa = z.object({
   estado: z.enum(["no_comprobada", "coincide", "no_coincide", "ausente", "ilegible"]),
   declarada: z.object({
     niveles: z.number().int().min(1),
-    alturas_mm: z.array(z.number().positive()),
+    alturas_mm: z.array(alturaPositivaFinita),
     carga_nivel_kg: z.array(z.number().positive()).optional(),
     carga_bastidor_kg: z.number().positive().optional(),
   }).optional(),
@@ -50,7 +51,7 @@ export const Fila = z.object({
   largo_modulo_mm: dato(z.number().positive()),
   fondo_bastidor_mm: dato(z.number().positive()),
   niveles: dato(z.number().int().min(1)),
-  alturas_largueros_mm: dato(z.array(z.number().positive())),   // observadas en la nave
+  alturas_largueros_mm: dato(z.array(alturaPositivaFinita)),   // observadas en la nave
   altura_total_mm: dato(z.number().positive()),
   unidad_carga: z.object({ tipo: z.string(), largo_mm: z.number().positive().optional(), ancho_mm: z.number().positive().optional() }).optional(),
   placa: Placa,
@@ -94,6 +95,31 @@ export const Instalacion = z.object({
   if (m.estado_revision === "revisado" && !(m.revisado_por && m.fecha_revision)) {
     ctx.addIssue({ code: "custom", path: ["metadatos"], message: "'revisado' exige revisado_por y fecha_revision: lo pone una persona, no el agente" });
   }
+  i.filas.forEach((f, filaIndex) => {
+    if (f.niveles.valor !== null && f.alturas_largueros_mm.valor !== null && f.alturas_largueros_mm.valor.length !== f.niveles.valor) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["filas", filaIndex, "alturas_largueros_mm", "valor"],
+        message: `La fila ${f.id} declara ${f.niveles.valor} niveles, pero tiene ${f.alturas_largueros_mm.valor.length} alturas observadas`,
+      });
+    }
+    f.hallazgos.forEach((h, hallazgoIndex) => {
+      if (f.modulos.valor !== null && h.modulo > f.modulos.valor) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["filas", filaIndex, "hallazgos", hallazgoIndex, "modulo"],
+          message: `El módulo ${h.modulo} supera los ${f.modulos.valor} módulos declarados en la fila ${f.id}`,
+        });
+      }
+      if (h.nivel !== undefined && f.niveles.valor !== null && h.nivel > f.niveles.valor) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["filas", filaIndex, "hallazgos", hallazgoIndex, "nivel"],
+          message: `El nivel ${h.nivel} supera los ${f.niveles.valor} niveles declarados en la fila ${f.id}`,
+        });
+      }
+    });
+  });
   const ids = new Set<string>();
   i.filas.forEach((f, k) => { if (ids.has(f.id)) ctx.addIssue({ code: "custom", path: ["filas", k, "id"], message: `id de fila duplicado: ${f.id}` }); ids.add(f.id); });
   i.pasillos.forEach((p, k) => (p.entre_filas ?? []).forEach((r) => { if (!ids.has(r)) ctx.addIssue({ code: "custom", path: ["pasillos", k, "entre_filas"], message: `fila inexistente: ${r}` }); }));
@@ -116,6 +142,11 @@ export function calcularPendientes(inst: Instalacion): string[] {
   recorrer(inst.nave, "nave"); recorrer(inst.pasillos, "pasillos");
   for (const f of inst.filas) {
     recorrer({ ...(f.fabricante.valor === null ? {} : { fabricante: f.fabricante }), serie_o_modelo: f.serie_o_modelo, modulos: f.modulos, largo_modulo_mm: f.largo_modulo_mm, fondo_bastidor_mm: f.fondo_bastidor_mm, niveles: f.niveles, alturas_largueros_mm: f.alturas_largueros_mm, altura_total_mm: f.altura_total_mm }, `fila ${f.id}`);
+    f.hallazgos.forEach((h, i) => {
+      if (f.modulos.valor === null) out.push(`Fila ${f.id}, hallazgo ${i + 1}: el módulo ${h.modulo} está registrado, pero su asociación queda pendiente de verificar porque se desconoce el total de módulos`);
+      if (h.nivel === undefined) out.push(`Fila ${f.id}, hallazgo ${i + 1}: no se indicó nivel; la ubicación vertical queda pendiente de verificar`);
+      else if (f.niveles.valor === null) out.push(`Fila ${f.id}, hallazgo ${i + 1}: el nivel ${h.nivel} está registrado, pero su asociación queda pendiente de verificar porque se desconoce el total de niveles`);
+    });
     if (f.fabricante.valor === null) out.push(`Fila ${f.id}: identificar fabricante y serie (necesario para documentación y cargas)`);
     switch (f.placa.estado) {
       case "no_comprobada": out.push(`Fila ${f.id}: comprobar la placa de características`); break;

@@ -96,7 +96,7 @@ paso(4, "CÓDIGO", `Comprueba las cadenas de cotas (tolerancia ${TOL_MM} mm, fij
 paso(5, "CÓDIGO", "Compara la placa con lo que hay en la nave, fila a fila", r.filas.map((f) =>
   `Fila ${f.id}: placa ${f.placa.estado} · cargas aplicables: ${f.placa.cargasAplicables ? "sí (pendientes de validación humana)" : "NO"}${f.placa.diferencias.length ? " · " + f.placa.diferencias.join("; ") : ""}${f.validaciones ? " · UNE 58014 exige: " + f.validaciones.validaciones.join(", ") : ""}`));
 paso(6, "CÓDIGO", "Clasifica cada hallazgo con las reglas del catálogo", r.filas.flatMap((f) => f.hallazgos.map((x) =>
-  `Fila ${f.id}, módulo ${x.hallazgo.modulo} (${x.hallazgo.elemento}): ${x.clasificacion.nivel.toUpperCase()} · ${x.clasificacion.reglas.join(", ")}${x.hallazgo.foto ? ` · foto ${x.hallazgo.foto.archivo}` : " · sin foto"}`)));
+  `Fila ${f.id}, módulo ${x.hallazgo.modulo}, nivel ${x.hallazgo.nivel === undefined ? "no indicado" : x.hallazgo.nivel} · ubicación ${x.estado_ubicacion.toUpperCase()} (${x.hallazgo.elemento}): ${x.clasificacion.nivel.toUpperCase()} · ${x.clasificacion.reglas.join(", ")}${x.hallazgo.foto ? ` · foto ${x.hallazgo.foto.archivo}` : " · sin foto"}`)));
 paso(7, "CÓDIGO", "Lista lo que falta (sin rellenarlo)", r.pendientes.map((p) => p));
 paso(8, "CÓDIGO", "Comprueba el estado de las reglas citadas", [
   `${r.reglas.length} reglas citadas: ${r.reglas.map((x) => `${x.id} (${x.estado})`).join(", ")}`,
