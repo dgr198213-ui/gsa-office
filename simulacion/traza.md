@@ -31,21 +31,27 @@ Usa las funciones reales del repo. Simulado: la lectura del manuscrito por el mo
 - Fila B: placa no_coincide · cargas aplicables: NO · Niveles: placa 4, observado 5 · UNE 58014 exige: estatica, montaje, documental, uso
 
 ## 6. [CÓDIGO] Clasifica cada hallazgo con las reglas del catálogo
-- Fila A, módulo 3 (puntal): AMBAR · ITE-002, ITE-001, ITE-007 · foto IMG_0101.jpg
-- Fila A, módulo 5 (larguero): DESCARGAR_CONSULTAR · ITE-009 · foto IMG_0103.jpg
-- Fila A, módulo 2 (puntal): REQUIERE_DATO · ITE-001 · sin foto
-- Fila B, módulo 2 (puntal): ROJO · ITE-025, ITE-001, ITE-008 · foto IMG_0104.jpg
-- Fila B, módulo 4 (celosia): VERDE · ITE-005, ITE-001, ITE-006 · sin foto
-- Fila B, módulo 1 (clavija): EVALUAR_CASO · ITE-013 · sin foto
+- Fila A, módulo 3, nivel no indicado · ubicación PARCIAL (puntal): AMBAR · ITE-002, ITE-001, ITE-007 · foto IMG_0101.jpg
+- Fila A, módulo 5, nivel no indicado · ubicación PARCIAL (larguero): DESCARGAR_CONSULTAR · ITE-009 · foto IMG_0103.jpg
+- Fila A, módulo 2, nivel no indicado · ubicación PARCIAL (puntal): REQUIERE_DATO · ITE-001 · sin foto
+- Fila B, módulo 2, nivel no indicado · ubicación PARCIAL (puntal): ROJO · ITE-025, ITE-001, ITE-008 · foto IMG_0104.jpg
+- Fila B, módulo 4, nivel no indicado · ubicación PARCIAL (celosia): VERDE · ITE-005, ITE-001, ITE-006 · sin foto
+- Fila B, módulo 1, nivel no indicado · ubicación PARCIAL (clavija): EVALUAR_CASO · ITE-013 · sin foto
 
 ## 7. [CÓDIGO] Lista lo que falta (sin rellenarlo)
 - nave.altura_libre_min_mm: dato pendiente de medir o confirmar
 - pasillos[PAS-01].ancho_max_equipo_o_carga_mm: dato pendiente de medir o confirmar
 - fila A.serie_o_modelo: dato pendiente de medir o confirmar
 - fila A.altura_total_mm: dato pendiente de medir o confirmar
+- Fila A, hallazgo 1: no se indicó nivel; la ubicación vertical queda pendiente de verificar
+- Fila A, hallazgo 2: no se indicó nivel; la ubicación vertical queda pendiente de verificar
+- Fila A, hallazgo 3: no se indicó nivel; la ubicación vertical queda pendiente de verificar
 - Fila A: identificar fabricante y serie (necesario para documentación y cargas)
 - Fila A: placa ausente: sin datos de cargas; pedir documentación del fabricante o criterio de técnico competente
 - fila B.serie_o_modelo: dato pendiente de medir o confirmar
+- Fila B, hallazgo 1: no se indicó nivel; la ubicación vertical queda pendiente de verificar
+- Fila B, hallazgo 2: no se indicó nivel; la ubicación vertical queda pendiente de verificar
+- Fila B, hallazgo 3: no se indicó nivel; la ubicación vertical queda pendiente de verificar
 - Fila B: comprobar la placa de características
 - Fila B: comprobar clavijas seguridad
 
@@ -61,7 +67,7 @@ Usa las funciones reales del repo. Simulado: la lectura del manuscrito por el mo
 - Fila B, módulo 1: requiere evaluación técnica.
 - Fila B: hay un hallazgo de clavija ausente pero 'clavijas_seguridad' figura como 'no_comprobado'. Corregir la inconsistencia.
 - Cadena X2: las cotas no suman.
-- 9 datos pendientes.
+- 15 datos pendientes.
 - Confirmar los datos que el modelo leyó del manuscrito y la asignación de fotos (incluida la foto sin hora y la que no tiene entrada).
 - Decidir los hallazgos que requieren evaluación técnica y pedir los datos que faltan.
 - Aprobar (con nombre y fecha) o rechazar. Sin eso, el informe queda en BORRADOR.
