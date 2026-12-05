@@ -3,7 +3,14 @@ import { toolsJsonSchema } from "./http";
 import { ejecutarHerramienta } from "../core/registry";
 import { SYSTEM_PROMPT } from "../agent/system-prompt";
 
-export interface OpcionesAnthropic { apiKey: string; model: string; pregunta: string; baseUrl?: string; maxPasos?: number }
+export interface OpcionesAnthropic {
+  apiKey: string;
+  model: string;
+  pregunta: string;
+  historial?: { role: "user" | "assistant"; content: string }[];
+  baseUrl?: string;
+  maxPasos?: number;
+}
 type Bloque = { type: string; text?: string; id?: string; name?: string; input?: unknown };
 
 export async function ejecutarAgenteAnthropic(o: OpcionesAnthropic) {
@@ -12,7 +19,10 @@ export async function ejecutarAgenteAnthropic(o: OpcionesAnthropic) {
     const { $schema, ...schema } = t.inputSchema as Record<string, unknown>; void $schema;
     return { name: t.name, description: t.description, input_schema: schema };
   });
-  const mensajes: { role: string; content: unknown }[] = [{ role: "user", content: o.pregunta }];
+  const mensajes: { role: string; content: unknown }[] = [
+    ...(o.historial ?? []).map((m) => ({ role: m.role, content: m.content })),
+    { role: "user", content: o.pregunta },
+  ];
   const traza: { herramienta: string; args: unknown; resultado: unknown }[] = [];
   const uso = { entrada: 0, salida: 0 };
 

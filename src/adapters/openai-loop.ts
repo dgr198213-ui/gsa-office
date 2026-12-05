@@ -4,16 +4,23 @@ import { SYSTEM_PROMPT } from "../agent/system-prompt";
 
 type Msg = { role: string; content?: string | null; tool_calls?: { id: string; function: { name: string; arguments: string } }[]; tool_call_id?: string };
 
+export type MensajeHistorial = { role: "user" | "assistant"; content: string };
+
 export interface OpcionesAgente {
   baseUrl: string;      // p.ej. http://127.0.0.1:11434/v1 (Ollama) o https://api.openai.com/v1
   model: string;
   apiKey?: string;
   pregunta: string;
+  historial?: MensajeHistorial[];
   maxPasos?: number;
 }
 
 export async function ejecutarAgente(o: OpcionesAgente) {
-  const mensajes: Msg[] = [{ role: "system", content: SYSTEM_PROMPT }, { role: "user", content: o.pregunta }];
+  const mensajes: Msg[] = [
+    { role: "system", content: SYSTEM_PROMPT },
+    ...(o.historial ?? []).map((m) => ({ role: m.role, content: m.content })),
+    { role: "user", content: o.pregunta },
+  ];
   const traza: { herramienta: string; args: unknown; resultado: unknown }[] = [];
   const uso = { entrada: 0, salida: 0 };
   for (let paso = 0; paso < (o.maxPasos ?? 5); paso++) {

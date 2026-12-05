@@ -1,47 +1,104 @@
 "use client";
-import { useChat } from "@ai-sdk/react";
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
+import { ChatPanel } from "@/components/ChatPanel";
+import { ClasificadorPanel } from "@/components/ClasificadorPanel";
+import { PlacaUnePanel } from "@/components/PlacaUnePanel";
+import { CatalogoPanel } from "@/components/CatalogoPanel";
+import { InstalacionPanel } from "@/components/InstalacionPanel";
+import type { ConfigChatOverride, EstadoApp } from "@/components/types";
+
+type TabId = "chat" | "clasificador" | "placa" | "catalogo" | "instalacion";
+
+const TABS: { id: TabId; label: string; desc: string }[] = [
+  { id: "chat", label: "Chat Agente", desc: "Consultas con IA y traza de herramientas" },
+  { id: "clasificador", label: "Clasificador", desc: "Puntal, celosía y larguero (sin IA)" },
+  { id: "placa", label: "Placa y UNE 58014", desc: "Placa vs nave y validaciones Tabla 1" },
+  { id: "catalogo", label: "Catálogo ITE", desc: "Reglas y estado de verificación" },
+  { id: "instalacion", label: "Instalación v2", desc: "Evaluación completa y bloqueos" },
+];
 
 export default function Page() {
-  const { messages, sendMessage, status } = useChat();
-  const [input, setInput] = useState("");
-  const ocupado = status === "submitted" || status === "streaming";
+  const [tab, setTab] = useState<TabId>("chat");
+  const [estado, setEstado] = useState<EstadoApp | null>(null);
+  const [config, setConfig] = useState<ConfigChatOverride>({
+    usarPersonalizada: false,
+    proveedor: "openai",
+    baseUrl: "http://127.0.0.1:11434/v1",
+    model: "",
+    apiKey: "",
+  });
+
+  useEffect(() => {
+    fetch("/api/estado")
+      .then((r) => r.json())
+      .then((data: EstadoApp) => {
+        setEstado(data);
+        setConfig((prev) => ({
+          ...prev,
+          baseUrl: data.modelo.baseUrl || prev.baseUrl,
+          model: data.ollama.modelos[0] || (data.modelo.proveedor === "openai" ? data.modelo.model : ""),
+        }));
+      })
+      .catch(() => undefined);
+  }, []);
+
+  const motorTexto = config.usarPersonalizada
+    ? `${config.proveedor}: ${config.model || "sin modelo"}`
+    : estado
+      ? `${estado.modelo.proveedor}: ${estado.modelo.model}`
+      : "Cargando…";
 
   return (
-    <div className="app">
-      <header>
-        <h1>GSA Oficina Técnica</h1>
-        <p>Consulta de criterios de inspección con su norma y apartado</p>
+    <div className="workspace">
+      <header className="topbar">
+        <div className="topbar-inner">
+          <div>
+            <h1>GSA Oficina Técnica · Agente ITE</h1>
+            <p>Núcleo determinista normativo + conector de modelo intercambiable</p>
+          </div>
+          <div className="status-pills">
+            {estado && (
+              <span
+                className={`pill-top ${estado.catalogo.verificadas === 0 ? "pill-top-warn" : "pill-top-ok"}`}
+                title="Las reglas sin verificar dejan los informes en BORRADOR"
+              >
+                Catálogo v{estado.catalogo.version}: {estado.catalogo.total} reglas ({estado.catalogo.verificadas}{" "}
+                verificadas)
+              </span>
+            )}
+            <span className="pill-top">{motorTexto}</span>
+          </div>
+        </div>
+        <nav className="tabs" aria-label="Módulos de inspección">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              className={`tab-btn ${tab === t.id ? "active" : ""}`}
+              onClick={() => setTab(t.id)}
+              title={t.desc}
+            >
+              {t.label}
+            </button>
+          ))}
+        </nav>
       </header>
 
-      <div className="msgs" aria-live="polite">
-        {messages.length === 0 && (
-          <p className="vacio">Describe el caso que ves en la nave, por ejemplo el elemento y el daño observado.</p>
+      <main className="main-area">
+        {tab === "chat" && (
+          <ChatPanel
+            estado={estado}
+            config={config}
+            onConfigChange={setConfig}
+            onAbrirTab={(destino) => setTab(destino)}
+          />
         )}
-        {messages.map((m) => (
-          <div key={m.id} className={`msg ${m.role}`}>
-            {m.parts.map((p, i) =>
-              p.type === "text" ? (
-                <span key={i}>{p.text}</span>
-              ) : p.type.startsWith("tool-") ? (
-                <div key={i} className="tool">Consultando catálogo de reglas…</div>
-              ) : null,
-            )}
-          </div>
-        ))}
-      </div>
-
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (!input.trim() || ocupado) return;
-          sendMessage({ text: input });
-          setInput("");
-        }}
-      >
-        <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Escribe el caso…" aria-label="Caso a consultar" />
-        <button type="submit" disabled={ocupado}>Consultar</button>
-      </form>
+        {tab === "clasificador" && <ClasificadorPanel />}
+        {tab === "placa" && <PlacaUnePanel />}
+        {tab === "catalogo" && <CatalogoPanel />}
+        {tab === "instalacion" && <InstalacionPanel />}
+      </main>
     </div>
   );
 }
