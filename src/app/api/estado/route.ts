@@ -14,7 +14,10 @@ async function consultarOllama(baseUrl: string): Promise<{ disponible: boolean; 
     const data = (await res.json()) as { models?: { name?: string }[] };
     return {
       disponible: true,
-      modelos: (data.models ?? []).map((m) => m.name).filter((n): n is string => Boolean(n)),
+      modelos: (data.models ?? [])
+        .map((m) => m.name)
+        .filter((n): n is string => Boolean(n))
+        .sort((a, b) => Number(a.endsWith(":cloud")) - Number(b.endsWith(":cloud"))),
     };
   } catch {
     return { disponible: false, modelos: [] };
@@ -47,7 +50,7 @@ export async function GET() {
     modelo.error = e instanceof Error ? e.message : String(e);
   }
 
-  const ollamaUrl = process.env.MODEL_BASE_URL ?? "http://127.0.0.1:11434/v1";
+  const ollamaUrl = process.env.OLLAMA_HOST ?? "http://127.0.0.1:11434";
   const ollama = await consultarOllama(ollamaUrl);
 
   return NextResponse.json({
@@ -59,10 +62,7 @@ export async function GET() {
       en_revision: contar("en_revision"),
       obsoletas: contar("obsoleta"),
     },
-    modelo: {
-      ...modelo,
-      baseUrl: modelo.proveedor === "openai" ? modelo.baseUrl : ollamaUrl,
-    },
+    modelo,
     ollama,
     herramientas: HERRAMIENTAS.map((h) => ({ name: h.name, description: h.description })),
   });

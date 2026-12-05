@@ -23,12 +23,37 @@ export async function ejecutarAgente(o: OpcionesAgente) {
   ];
   const traza: { herramienta: string; args: unknown; resultado: unknown }[] = [];
   const uso = { entrada: 0, salida: 0 };
+  const endpoint = `${o.baseUrl.replace(/\/$/, "")}/chat/completions`;
+  const headers: Record<string, string> = {
+    "content-type": "application/json",
+    ...(o.apiKey ? { authorization: `Bearer ${o.apiKey}` } : {}),
+  };
+  let reasoningNone = false;
+
   for (let paso = 0; paso < (o.maxPasos ?? 5); paso++) {
-    const r = await fetch(`${o.baseUrl.replace(/\/$/, "")}/chat/completions`, {
-      method: "POST",
-      headers: { "content-type": "application/json", ...(o.apiKey ? { authorization: `Bearer ${o.apiKey}` } : {}) },
-      body: JSON.stringify({ model: o.model, messages: mensajes, tools: toolsOpenAI(), temperature: 0 }),
-    });
+    const hacerPeticion = () =>
+      fetch(endpoint, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          model: o.model,
+          messages: mensajes,
+          tools: toolsOpenAI(),
+          temperature: 0,
+          ...(reasoningNone ? { reasoning_effort: "none" } : {}),
+        }),
+      });
+
+    let r = await hacerPeticion();
+    if (!r.ok && r.status === 400 && !reasoningNone) {
+      const textoErr = await r.text();
+      if (/reasoning_effort/i.test(textoErr)) {
+        reasoningNone = true;
+        r = await hacerPeticion();
+      } else {
+        throw new Error(`El modelo respondió 400: ${textoErr.slice(0, 300)}`);
+      }
+    }
     if (!r.ok) throw new Error(`El modelo respondió ${r.status}: ${(await r.text()).slice(0, 300)}`);
     const j = await r.json();
     uso.entrada += j.usage?.prompt_tokens ?? 0; uso.salida += j.usage?.completion_tokens ?? 0;

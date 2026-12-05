@@ -56,7 +56,7 @@ export const HERRAMIENTAS = [
     name: "validaciones_requeridas",
     description: "UNE 58014 Tabla 1: qué validaciones (estática, montaje, documental, uso) exige una situación del equipo de almacenaje (1-11).",
     inputSchema: z.object({
-      situacion: z.number().int().min(1).max(11),
+      situacion: z.number().int().min(1).max(11).describe("1=inicial, 2=cambio unidad carga, 3=cambio entorno, 4=cambio niveles, 5=módulos/pasillos, 6=cambio ubicación, 7=reemplazo no idéntico, 8=reemplazo idéntico, 9=reparación, 10=adición/eliminación, 11=combinación"),
       mas_de_un_anio: z.boolean().describe("El equipo tiene más de 1 año de antigüedad"),
       usado: z.boolean().optional(),
     }),
