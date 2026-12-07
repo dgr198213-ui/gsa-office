@@ -1,0 +1,1449 @@
+{
+ "version": "0.1.0",
+ "origen": "Maquetas de inspección GSA (ITE_20_PDF.zip). Estructura de la ficha; no contiene criterios normativos.",
+ "resultados": [
+  "OK",
+  "NC",
+  "NA",
+  "NV"
+ ],
+ "resultados_significado": {
+  "OK": "Conforme",
+  "NC": "No conformidad",
+  "NA": "No aplica",
+  "NV": "No verificado"
+ },
+ "columnas": [
+  "N.º",
+  "Punto a comprobar",
+  "Resultado",
+  "Gravedad",
+  "Observación / medición",
+  "Evidencia / foto ID",
+  "Acción / recomendación",
+  "Responsable / plazo"
+ ],
+ "gravedad": "ESCALA NO DEFINIDA en las maquetas: se guarda como texto libre hasta que GSA la defina.",
+ "cabecera": [
+  "Cliente / razón social",
+  "Centro / instalación",
+  "Dirección",
+  "Nave / zona / pasillo",
+  "Fecha y hora",
+  "N.º expediente",
+  "Inspector / empresa",
+  "Acompañante / responsable",
+  "Fabricante",
+  "Modelo / serie",
+  "Año instalación",
+  "ID equipo / QR",
+  "Configuración / dimensiones",
+  "Uso / carga almacenada",
+  "Documentos revisados",
+  "Revisión / fecha documentos",
+  "Condiciones / limitaciones",
+  "Zonas no accesibles"
+ ],
+ "cierre": [
+  "Conclusión, limitaciones y derivación a especialista",
+  "Inspector / firma",
+  "Revisión / validación responsable"
+ ],
+ "sistemas": {
+  "SYS-01": {
+   "nombre": "Paletización convencional APR",
+   "familia": "Estática",
+   "marco_a_consultar": "EN 15512; EN 15620; EN 15629; EN 15635",
+   "criterio": "catalogo_ite_sin_verificar",
+   "fuera_de_normas_de_estanterias": false,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Placa/cargas"
+    },
+    {
+     "n": 9,
+     "texto": "puntales"
+    },
+    {
+     "n": 10,
+     "texto": "largueros"
+    },
+    {
+     "n": 11,
+     "texto": "pasadores"
+    },
+    {
+     "n": 12,
+     "texto": "diagonales"
+    },
+    {
+     "n": 13,
+     "texto": "bases/anclajes"
+    },
+    {
+     "n": 14,
+     "texto": "protecciones"
+    },
+    {
+     "n": 15,
+     "texto": "accesorios"
+    },
+    {
+     "n": 16,
+     "texto": "aplomado"
+    },
+    {
+     "n": 17,
+     "texto": "solera"
+    },
+    {
+     "n": 18,
+     "texto": "palets"
+    },
+    {
+     "n": 19,
+     "texto": "distribución"
+    },
+    {
+     "n": 20,
+     "texto": "pasillos"
+    }
+   ]
+  },
+  "SYS-02": {
+   "nombre": "Compacta drive-in / drive-through",
+   "familia": "Estática compacta",
+   "marco_a_consultar": "Normas aplicables al sistema y documentación de proyecto",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": false,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Placa/cargas por canal"
+    },
+    {
+     "n": 9,
+     "texto": "carriles"
+    },
+    {
+     "n": 10,
+     "texto": "bastidores"
+    },
+    {
+     "n": 11,
+     "texto": "brazos/ménsulas"
+    },
+    {
+     "n": 12,
+     "texto": "topes de fondo"
+    },
+    {
+     "n": 13,
+     "texto": "guías"
+    },
+    {
+     "n": 14,
+     "texto": "gálibos"
+    },
+    {
+     "n": 15,
+     "texto": "protecciones"
+    },
+    {
+     "n": 16,
+     "texto": "palets compatibles"
+    },
+    {
+     "n": 17,
+     "texto": "canales libres"
+    },
+    {
+     "n": 18,
+     "texto": "secuencia de uso"
+    },
+    {
+     "n": 19,
+     "texto": "anclajes"
+    }
+   ]
+  },
+  "SYS-03": {
+   "nombre": "Push-back",
+   "familia": "Dinámica por gravedad / carros",
+   "marco_a_consultar": "Manual del fabricante y cálculo de configuración",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": false,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Placa/cargas por canal"
+    },
+    {
+     "n": 9,
+     "texto": "carriles inclinados"
+    },
+    {
+     "n": 10,
+     "texto": "carros"
+    },
+    {
+     "n": 11,
+     "texto": "ruedas/rodillos"
+    },
+    {
+     "n": 12,
+     "texto": "topes"
+    },
+    {
+     "n": 13,
+     "texto": "separadores"
+    },
+    {
+     "n": 14,
+     "texto": "retenciones"
+    },
+    {
+     "n": 15,
+     "texto": "movimiento sin atascos"
+    },
+    {
+     "n": 16,
+     "texto": "compatibilidad de palets"
+    },
+    {
+     "n": 17,
+     "texto": "estructura/anclajes"
+    },
+    {
+     "n": 18,
+     "texto": "secuencia LIFO"
+    },
+    {
+     "n": 19,
+     "texto": "mantenimiento"
+    }
+   ]
+  },
+  "SYS-04": {
+   "nombre": "Pallet flow / dinámica FIFO",
+   "familia": "Dinámica por gravedad",
+   "marco_a_consultar": "Manual del fabricante; velocidades y cargas de canal",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": false,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Placa/cargas"
+    },
+    {
+     "n": 9,
+     "texto": "rodillos/ruedas"
+    },
+    {
+     "n": 10,
+     "texto": "carriles"
+    },
+    {
+     "n": 11,
+     "texto": "pendiente según fabricante"
+    },
+    {
+     "n": 12,
+     "texto": "frenos/retardadores"
+    },
+    {
+     "n": 13,
+     "texto": "separadores"
+    },
+    {
+     "n": 14,
+     "texto": "topes"
+    },
+    {
+     "n": 15,
+     "texto": "extracción"
+    },
+    {
+     "n": 16,
+     "texto": "atascos"
+    },
+    {
+     "n": 17,
+     "texto": "compatibilidad de palets"
+    },
+    {
+     "n": 18,
+     "texto": "separación carga/descarga"
+    },
+    {
+     "n": 19,
+     "texto": "prueba autorizada"
+    }
+   ]
+  },
+  "SYS-05": {
+   "nombre": "Pallet Shuttle / radio-shuttle",
+   "familia": "Semiautomático",
+   "marco_a_consultar": "Manual de operación y mantenimiento; límites del fabricante",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": false,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Identificación lanzadera/canales"
+    },
+    {
+     "n": 9,
+     "texto": "manuales"
+    },
+    {
+     "n": 10,
+     "texto": "carriles"
+    },
+    {
+     "n": 11,
+     "texto": "topes/finales"
+    },
+    {
+     "n": 12,
+     "texto": "estado lanzadera"
+    },
+    {
+     "n": 13,
+     "texto": "batería/cargador"
+    },
+    {
+     "n": 14,
+     "texto": "sensores"
+    },
+    {
+     "n": 15,
+     "texto": "paradas"
+    },
+    {
+     "n": 16,
+     "texto": "mando/permisos"
+    },
+    {
+     "n": 17,
+     "texto": "alarmas"
+    },
+    {
+     "n": 18,
+     "texto": "palets/cargas"
+    },
+    {
+     "n": 19,
+     "texto": "rescate/averías"
+    },
+    {
+     "n": 20,
+     "texto": "segregación personas"
+    },
+    {
+     "n": 21,
+     "texto": "mantenimiento"
+    },
+    {
+     "n": 22,
+     "texto": "prueba autorizada"
+    }
+   ]
+  },
+  "SYS-06": {
+   "nombre": "Estantería móvil sobre bases",
+   "familia": "Móvil",
+   "marco_a_consultar": "Manual instalación/operación; cargas y condiciones del suelo",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": false,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Proyecto/cargas"
+    },
+    {
+     "n": 9,
+     "texto": "carriles"
+    },
+    {
+     "n": 10,
+     "texto": "bases/bastidores"
+    },
+    {
+     "n": 11,
+     "texto": "ruedas/bogies"
+    },
+    {
+     "n": 12,
+     "texto": "motores/frenos"
+    },
+    {
+     "n": 13,
+     "texto": "sensores"
+    },
+    {
+     "n": 14,
+     "texto": "paradas"
+    },
+    {
+     "n": 15,
+     "texto": "antiaplastamiento"
+    },
+    {
+     "n": 16,
+     "texto": "enclavamientos"
+    },
+    {
+     "n": 17,
+     "texto": "apertura de pasillos"
+    },
+    {
+     "n": 18,
+     "texto": "solera"
+    },
+    {
+     "n": 19,
+     "texto": "distribución de carga"
+    },
+    {
+     "n": 20,
+     "texto": "consignación"
+    },
+    {
+     "n": 21,
+     "texto": "mantenimiento"
+    }
+   ]
+  },
+  "SYS-07": {
+   "nombre": "Cantilever",
+   "familia": "Estática",
+   "marco_a_consultar": "Tabla de carga por brazo/columna y configuración",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": false,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Placa de cargas por brazo/columna"
+    },
+    {
+     "n": 9,
+     "texto": "columnas/bases"
+    },
+    {
+     "n": 10,
+     "texto": "brazos"
+    },
+    {
+     "n": 11,
+     "texto": "diagonales"
+    },
+    {
+     "n": 12,
+     "texto": "uniones"
+    },
+    {
+     "n": 13,
+     "texto": "topes/retenciones"
+    },
+    {
+     "n": 14,
+     "texto": "anclajes"
+    },
+    {
+     "n": 15,
+     "texto": "apoyos de carga"
+    },
+    {
+     "n": 16,
+     "texto": "distribución"
+    },
+    {
+     "n": 17,
+     "texto": "voladizos"
+    },
+    {
+     "n": 18,
+     "texto": "accesorios"
+    },
+    {
+     "n": 19,
+     "texto": "protecciones"
+    },
+    {
+     "n": 20,
+     "texto": "compatibilidad dimensional"
+    },
+    {
+     "n": 21,
+     "texto": "pasillos"
+    }
+   ]
+  },
+  "SYS-08": {
+   "nombre": "Picking / carga manual",
+   "familia": "Estática",
+   "marco_a_consultar": "Carga por nivel y módulo; instrucciones de montaje",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": false,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Cargas por estante/nivel/módulo"
+    },
+    {
+     "n": 9,
+     "texto": "montantes/largueros"
+    },
+    {
+     "n": 10,
+     "texto": "estantes/paneles"
+    },
+    {
+     "n": 11,
+     "texto": "clips/seguros"
+    },
+    {
+     "n": 12,
+     "texto": "topes"
+    },
+    {
+     "n": 13,
+     "texto": "mallas"
+    },
+    {
+     "n": 14,
+     "texto": "estabilidad/anclajes"
+    },
+    {
+     "n": 15,
+     "texto": "distribución"
+    },
+    {
+     "n": 16,
+     "texto": "ergonomía"
+    },
+    {
+     "n": 17,
+     "texto": "medios de acceso"
+    },
+    {
+     "n": 18,
+     "texto": "pasillos"
+    },
+    {
+     "n": 19,
+     "texto": "modificaciones"
+    }
+   ]
+  },
+  "SYS-09": {
+   "nombre": "Entreplanta / altillo",
+   "familia": "Estructural",
+   "marco_a_consultar": "Proyecto, cálculo, carga uniformemente repartida y puntual",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": false,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Proyecto/cálculo/uso"
+    },
+    {
+     "n": 9,
+     "texto": "cargas repartidas y puntuales"
+    },
+    {
+     "n": 10,
+     "texto": "pilares/vigas/uniones"
+    },
+    {
+     "n": 11,
+     "texto": "anclajes/apoyos"
+    },
+    {
+     "n": 12,
+     "texto": "forjado"
+    },
+    {
+     "n": 13,
+     "texto": "barandillas/rodapiés"
+    },
+    {
+     "n": 14,
+     "texto": "puertas/barreras"
+    },
+    {
+     "n": 15,
+     "texto": "escaleras"
+    },
+    {
+     "n": 16,
+     "texto": "huecos"
+    },
+    {
+     "n": 17,
+     "texto": "protección impactos"
+    },
+    {
+     "n": 18,
+     "texto": "sobrecargas/cambio uso"
+    },
+    {
+     "n": 19,
+     "texto": "evacuación/incendio"
+    },
+    {
+     "n": 20,
+     "texto": "revisión estructural"
+    }
+   ]
+  },
+  "SYS-10": {
+   "nombre": "Portabobinas / portaneumáticos / portabidones",
+   "familia": "Especial",
+   "marco_a_consultar": "Carga admisible y accesorios específicos",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": false,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Carga por eje/cuna/soporte"
+    },
+    {
+     "n": 9,
+     "texto": "bastidor/brazos/soldaduras"
+    },
+    {
+     "n": 10,
+     "texto": "ejes/cunas"
+    },
+    {
+     "n": 11,
+     "texto": "topes/retenciones"
+    },
+    {
+     "n": 12,
+     "texto": "bloqueos"
+    },
+    {
+     "n": 13,
+     "texto": "puntos de apoyo"
+    },
+    {
+     "n": 14,
+     "texto": "compatibilidad peso/diámetro/CG"
+    },
+    {
+     "n": 15,
+     "texto": "apilamiento"
+    },
+    {
+     "n": 16,
+     "texto": "estabilidad"
+    },
+    {
+     "n": 17,
+     "texto": "anclajes"
+    },
+    {
+     "n": 18,
+     "texto": "protecciones"
+    },
+    {
+     "n": 19,
+     "texto": "útiles de manipulación"
+    }
+   ]
+  },
+  "SYS-11": {
+   "nombre": "Archivo móvil / compactus",
+   "familia": "Móvil",
+   "marco_a_consultar": "Manual del fabricante y capacidad por estante/módulo",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": false,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Capacidad"
+    },
+    {
+     "n": 9,
+     "texto": "carriles"
+    },
+    {
+     "n": 10,
+     "texto": "bases/ruedas"
+    },
+    {
+     "n": 11,
+     "texto": "estabilidad"
+    },
+    {
+     "n": 12,
+     "texto": "accionamiento"
+    },
+    {
+     "n": 13,
+     "texto": "frenos/bloqueos"
+    },
+    {
+     "n": 14,
+     "texto": "anti-vuelco/antiaplastamiento"
+    },
+    {
+     "n": 15,
+     "texto": "manivelas/motores"
+    },
+    {
+     "n": 16,
+     "texto": "topes"
+    },
+    {
+     "n": 17,
+     "texto": "distribución"
+    },
+    {
+     "n": 18,
+     "texto": "estantes"
+    },
+    {
+     "n": 19,
+     "texto": "pasillo abierto"
+    },
+    {
+     "n": 20,
+     "texto": "bloqueo antes de entrar"
+    },
+    {
+     "n": 21,
+     "texto": "limpieza carriles"
+    }
+   ]
+  },
+  "SYS-12": {
+   "nombre": "Autoportante / silo",
+   "familia": "Estructura + edificio",
+   "marco_a_consultar": "Proyecto estructural, acciones ambientales y de uso",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": false,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Proyecto estructural"
+    },
+    {
+     "n": 9,
+     "texto": "pilares/vigas/arriostramientos"
+    },
+    {
+     "n": 10,
+     "texto": "uniones"
+    },
+    {
+     "n": 11,
+     "texto": "anclajes/cimentación"
+    },
+    {
+     "n": 12,
+     "texto": "cerramientos/cubierta"
+    },
+    {
+     "n": 13,
+     "texto": "corrosión"
+    },
+    {
+     "n": 14,
+     "texto": "acciones ambientales de proyecto"
+    },
+    {
+     "n": 15,
+     "texto": "cargas reales"
+    },
+    {
+     "n": 16,
+     "texto": "asentamientos/desplomes"
+    },
+    {
+     "n": 17,
+     "texto": "drenajes"
+    },
+    {
+     "n": 18,
+     "texto": "incendio/evacuación"
+    },
+    {
+     "n": 19,
+     "texto": "interfaces automáticas"
+    },
+    {
+     "n": 20,
+     "texto": "modificaciones"
+    },
+    {
+     "n": 21,
+     "texto": "revisión estructural"
+    }
+   ]
+  },
+  "SYS-13": {
+   "nombre": "Miniload / transelevador / shuttle automático",
+   "familia": "Automatizado",
+   "marco_a_consultar": "Manual de operación y mantenimiento; documentación de seguridad",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": false,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Identificación y manuales"
+    },
+    {
+     "n": 9,
+     "texto": "evaluación de riesgos"
+    },
+    {
+     "n": 10,
+     "texto": "rack/carriles"
+    },
+    {
+     "n": 11,
+     "texto": "mástil/carro/horquillas"
+    },
+    {
+     "n": 12,
+     "texto": "transmisión"
+    },
+    {
+     "n": 13,
+     "texto": "sensores/finales"
+    },
+    {
+     "n": 14,
+     "texto": "paradas/resguardos/enclavamientos"
+    },
+    {
+     "n": 15,
+     "texto": "vallado/accesos"
+    },
+    {
+     "n": 16,
+     "texto": "transportadores"
+    },
+    {
+     "n": 17,
+     "texto": "anticaída"
+    },
+    {
+     "n": 18,
+     "texto": "cargas/unidades"
+    },
+    {
+     "n": 19,
+     "texto": "alarmas"
+    },
+    {
+     "n": 20,
+     "texto": "rescate/consignación"
+    },
+    {
+     "n": 21,
+     "texto": "mantenimiento"
+    },
+    {
+     "n": 22,
+     "texto": "pruebas autorizadas"
+    }
+   ]
+  },
+  "SYS-14": {
+   "nombre": "Armarios de seguridad APQ",
+   "familia": "Almacenamiento químico",
+   "marco_a_consultar": "Certificado de ensayo, capacidad y compatibilidad química",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": true,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Fabricante/modelo/uso"
+    },
+    {
+     "n": 9,
+     "texto": "ficha/certificado"
+    },
+    {
+     "n": 10,
+     "texto": "sustancias y FDS"
+    },
+    {
+     "n": 11,
+     "texto": "compatibilidad"
+    },
+    {
+     "n": 12,
+     "texto": "capacidad"
+    },
+    {
+     "n": 13,
+     "texto": "cubeto/bandeja"
+    },
+    {
+     "n": 14,
+     "texto": "ventilación/extracción"
+    },
+    {
+     "n": 15,
+     "texto": "puertas/autocierre"
+    },
+    {
+     "n": 16,
+     "texto": "juntas/paneles"
+    },
+    {
+     "n": 17,
+     "texto": "resistencia fuego documentada"
+    },
+    {
+     "n": 18,
+     "texto": "puesta a tierra si aplica"
+    },
+    {
+     "n": 19,
+     "texto": "señalización"
+    },
+    {
+     "n": 20,
+     "texto": "segregación"
+    },
+    {
+     "n": 21,
+     "texto": "ignición/ambiente"
+    },
+    {
+     "n": 22,
+     "texto": "derrames/emergencias"
+    },
+    {
+     "n": 23,
+     "texto": "mantenimiento"
+    }
+   ]
+  },
+  "SYS-15": {
+   "nombre": "Contenedores / almacenes modulares APQ",
+   "familia": "Almacenamiento químico",
+   "marco_a_consultar": "Proyecto/ficha, certificación, compatibilidad y APQ aplicable",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": true,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Proyecto/ficha/certificados/APQ"
+    },
+    {
+     "n": 9,
+     "texto": "sustancias/cantidades/FDS"
+    },
+    {
+     "n": 10,
+     "texto": "compatibilidad/segregación"
+    },
+    {
+     "n": 11,
+     "texto": "cubeto/capacidad/estanqueidad"
+    },
+    {
+     "n": 12,
+     "texto": "estructura/paneles/cubierta"
+    },
+    {
+     "n": 13,
+     "texto": "ventilación"
+    },
+    {
+     "n": 14,
+     "texto": "detección/alarma"
+    },
+    {
+     "n": 15,
+     "texto": "instalación eléctrica"
+    },
+    {
+     "n": 16,
+     "texto": "incendios/sectorización"
+    },
+    {
+     "n": 17,
+     "texto": "emplazamiento/distancias"
+    },
+    {
+     "n": 18,
+     "texto": "drenajes"
+    },
+    {
+     "n": 19,
+     "texto": "señalización/acceso"
+    },
+    {
+     "n": 20,
+     "texto": "derrames"
+    },
+    {
+     "n": 21,
+     "texto": "inspecciones"
+    }
+   ]
+  },
+  "SYS-16": {
+   "nombre": "Cubetos / suelos de retención",
+   "familia": "Contención",
+   "marco_a_consultar": "Ficha técnica y dimensionado conforme a instalación",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": true,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Material/compatibilidad"
+    },
+    {
+     "n": 9,
+     "texto": "capacidad útil acreditada"
+    },
+    {
+     "n": 10,
+     "texto": "paredes/fondo/juntas"
+    },
+    {
+     "n": 11,
+     "texto": "fisuras/perforaciones/corrosión"
+    },
+    {
+     "n": 12,
+     "texto": "estanqueidad"
+    },
+    {
+     "n": 13,
+     "texto": "residuos/agua"
+    },
+    {
+     "n": 14,
+     "texto": "válvulas/drenajes"
+    },
+    {
+     "n": 15,
+     "texto": "pasamuros"
+    },
+    {
+     "n": 16,
+     "texto": "rampas/rejillas"
+    },
+    {
+     "n": 17,
+     "texto": "protección impactos"
+    },
+    {
+     "n": 18,
+     "texto": "volumen libre"
+    },
+    {
+     "n": 19,
+     "texto": "gestión derrames"
+    },
+    {
+     "n": 20,
+     "texto": "limpieza/mantenimiento"
+    }
+   ]
+  },
+  "SYS-17": {
+   "nombre": "Depósitos y recipientes fijos",
+   "familia": "Almacenamiento químico",
+   "marco_a_consultar": "Placa, código de diseño, inspecciones reglamentarias y APQ",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": true,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Placa/fluido/serie"
+    },
+    {
+     "n": 9,
+     "texto": "diseño/presión/temperatura/capacidad"
+    },
+    {
+     "n": 10,
+     "texto": "clasificación reglamentaria"
+    },
+    {
+     "n": 11,
+     "texto": "inspecciones/certificados"
+    },
+    {
+     "n": 12,
+     "texto": "cuerpo/fondos/soldaduras/corrosión"
+    },
+    {
+     "n": 13,
+     "texto": "soportes/cimentación"
+    },
+    {
+     "n": 14,
+     "texto": "bridas/válvulas/fugas"
+    },
+    {
+     "n": 15,
+     "texto": "indicadores"
+    },
+    {
+     "n": 16,
+     "texto": "venteos/alivio"
+    },
+    {
+     "n": 17,
+     "texto": "cubeto"
+    },
+    {
+     "n": 18,
+     "texto": "recubrimientos"
+    },
+    {
+     "n": 19,
+     "texto": "accesos"
+    },
+    {
+     "n": 20,
+     "texto": "señalización"
+    },
+    {
+     "n": 21,
+     "texto": "compatibilidad fluido/diseño"
+    },
+    {
+     "n": 22,
+     "texto": "ensayos por competente"
+    }
+   ]
+  },
+  "SYS-18": {
+   "nombre": "Botellas y jaulas de gases",
+   "familia": "Almacenamiento de gases",
+   "marco_a_consultar": "Normativa de equipos a presión y APQ aplicable; ficha del proveedor",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": true,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Gases/etiquetas/FDS"
+    },
+    {
+     "n": 9,
+     "texto": "segregación"
+    },
+    {
+     "n": 10,
+     "texto": "identificación/estado botellas"
+    },
+    {
+     "n": 11,
+     "texto": "válvulas/caperuzas"
+    },
+    {
+     "n": 12,
+     "texto": "sujeción anti-caída"
+    },
+    {
+     "n": 13,
+     "texto": "jaula/armario"
+    },
+    {
+     "n": 14,
+     "texto": "ventilación/ubicación"
+    },
+    {
+     "n": 15,
+     "texto": "calor/ignición"
+    },
+    {
+     "n": 16,
+     "texto": "señalización/acceso"
+    },
+    {
+     "n": 17,
+     "texto": "impactos"
+    },
+    {
+     "n": 18,
+     "texto": "llenas/vacías"
+    },
+    {
+     "n": 19,
+     "texto": "conexiones/fugas"
+    },
+    {
+     "n": 20,
+     "texto": "emergencias"
+    },
+    {
+     "n": 21,
+     "texto": "inspecciones periódicas"
+    },
+    {
+     "n": 22,
+     "texto": "manipulación"
+    }
+   ]
+  },
+  "SYS-19": {
+   "nombre": "Estanterías para cargas largas / barras",
+   "familia": "Estática especial",
+   "marco_a_consultar": "Tabla de carga por brazo, longitud y distribución",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": false,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Cargas por nivel/soporte"
+    },
+    {
+     "n": 9,
+     "texto": "bastidores/columnas"
+    },
+    {
+     "n": 10,
+     "texto": "brazos/cunas/uniones"
+    },
+    {
+     "n": 11,
+     "texto": "topes/retenciones"
+    },
+    {
+     "n": 12,
+     "texto": "separadores/apoyos"
+    },
+    {
+     "n": 13,
+     "texto": "puntos de apoyo"
+    },
+    {
+     "n": 14,
+     "texto": "longitud/sección/peso/CG"
+    },
+    {
+     "n": 15,
+     "texto": "distribución"
+    },
+    {
+     "n": 16,
+     "texto": "rodadura/deslizamiento/caída"
+    },
+    {
+     "n": 17,
+     "texto": "anclajes/protecciones"
+    },
+    {
+     "n": 18,
+     "texto": "medios manipulación"
+    },
+    {
+     "n": 19,
+     "texto": "pasillos"
+    },
+    {
+     "n": 20,
+     "texto": "procedimiento"
+    }
+   ]
+  },
+  "SYS-20": {
+   "nombre": "Sistemas verticales automáticos / elevadores",
+   "familia": "Automatizado",
+   "marco_a_consultar": "Manual de operación, capacidad total y por bandeja",
+   "criterio": "sin_criterio_verificado",
+   "fuera_de_normas_de_estanterias": false,
+   "puntos_especificos": [
+    {
+     "n": 8,
+     "texto": "Fabricante/modelo/manuales"
+    },
+    {
+     "n": 9,
+     "texto": "estructura/bandejas"
+    },
+    {
+     "n": 10,
+     "texto": "capacidad total y por bandeja"
+    },
+    {
+     "n": 11,
+     "texto": "cadenas/correas/cables/guías"
+    },
+    {
+     "n": 12,
+     "texto": "puertas/resguardos"
+    },
+    {
+     "n": 13,
+     "texto": "enclavamientos/sensores"
+    },
+    {
+     "n": 14,
+     "texto": "paradas"
+    },
+    {
+     "n": 15,
+     "texto": "control de acceso"
+    },
+    {
+     "n": 16,
+     "texto": "retención bandejas"
+    },
+    {
+     "n": 17,
+     "texto": "distribución/peso/altura"
+    },
+    {
+     "n": 18,
+     "texto": "alarmas/fallos"
+    },
+    {
+     "n": 19,
+     "texto": "consignación"
+    },
+    {
+     "n": 20,
+     "texto": "mantenimiento"
+    },
+    {
+     "n": 21,
+     "texto": "pruebas autorizadas"
+    }
+   ]
+  }
+ },
+ "puntos_comunes": [
+  {
+   "n": 1,
+   "texto": "Identificación física y correspondencia con inventario/ubicación"
+  },
+  {
+   "n": 2,
+   "texto": "Documentación técnica disponible; versión y fecha identificadas"
+  },
+  {
+   "n": 3,
+   "texto": "Uso real y condiciones de operación coinciden con el uso previsto"
+  },
+  {
+   "n": 4,
+   "texto": "Modificaciones, reparaciones, impactos e incidencias recientes identificados"
+  },
+  {
+   "n": 5,
+   "texto": "Accesos, circulación y entorno inmediato sin obstáculos evidentes"
+  },
+  {
+   "n": 6,
+   "texto": "Señalización e instrucciones de uso visibles y comprensibles"
+  },
+  {
+   "n": 7,
+   "texto": "Mantenimiento e inspecciones anteriores disponibles y revisados"
+  }
+ ],
+ "reglas_por_punto": {
+  "SYS-01": {
+   "3": [
+    "ITE-039",
+    "ITE-040",
+    "ITE-041"
+   ],
+   "4": [
+    "ITE-018",
+    "ITE-023"
+   ],
+   "5": [
+    "ITE-031",
+    "ITE-032",
+    "ITE-033",
+    "ITE-035",
+    "ITE-041"
+   ],
+   "6": [
+    "ITE-022"
+   ],
+   "7": [
+    "ITE-015",
+    "ITE-016",
+    "ITE-037"
+   ],
+   "8": [
+    "ITE-022",
+    "ITE-023"
+   ],
+   "9": [
+    "ITE-001",
+    "ITE-002",
+    "ITE-003",
+    "ITE-004",
+    "ITE-006",
+    "ITE-007",
+    "ITE-008",
+    "ITE-025",
+    "ITE-026",
+    "ITE-036"
+   ],
+   "10": [
+    "ITE-009",
+    "ITE-010",
+    "ITE-011",
+    "ITE-012",
+    "ITE-026",
+    "ITE-036"
+   ],
+   "11": [
+    "ITE-013",
+    "ITE-021"
+   ],
+   "12": [
+    "ITE-005",
+    "ITE-006",
+    "ITE-007",
+    "ITE-008",
+    "ITE-026"
+   ],
+   "13": [
+    "ITE-030"
+   ],
+   "14": [
+    "ITE-020",
+    "ITE-027",
+    "ITE-034",
+    "ITE-040"
+   ],
+   "15": [
+    "ITE-028",
+    "ITE-029",
+    "ITE-034"
+   ],
+   "16": [
+    "ITE-014"
+   ],
+   "17": [
+    "ITE-030"
+   ],
+   "18": [
+    "ITE-038"
+   ],
+   "19": [
+    "ITE-022"
+   ],
+   "20": [
+    "ITE-028",
+    "ITE-031",
+    "ITE-032",
+    "ITE-033",
+    "ITE-035",
+    "ITE-041"
+   ]
+  }
+ }
+}

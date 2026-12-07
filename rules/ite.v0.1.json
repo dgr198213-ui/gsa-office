@@ -1,5 +1,5 @@
 {
-  "version": "0.2.1",
+  "version": "0.3.0",
   "reglas": [
     {
       "id": "ITE-001",
@@ -95,7 +95,7 @@
       ],
       "severidad": "grave",
       "estado": "sin_verificar",
-      "notas": "Severidad asignada por el catálogo, no por la norma: pendiente de criterio GSA."
+      "notas": "Severidad asignada por el catálogo, no por la norma: pendiente de criterio GSA. Plazo de reparación: ver ITE-026."
     },
     {
       "id": "ITE-008",
@@ -256,7 +256,7 @@
       ],
       "severidad": "informativa",
       "estado": "sin_verificar",
-      "notas": "Ver herramienta validaciones_requeridas (Tabla 1)."
+      "notas": "Ver herramienta validaciones_requeridas (Tabla 1). AVISO: UNE 58014:2012 anulada el 09/04/2025 (vigente: 2025). Contrastar con la edición 2025 antes de verificar."
     },
     {
       "id": "ITE-020",
@@ -339,6 +339,234 @@
       "severidad": "critica",
       "estado": "sin_verificar",
       "notas": "Severidad asignada por el catálogo salvo el rojo, que viene de la NTP. NTP: guía técnica, no norma. Contrastar con UNE-EN 15635 9.5."
+    },
+    {
+      "id": "ITE-026",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "7 Actuaciones, Fig. 5 (p. 9; fuente indicada: EN 15635)",
+      "titulo": "Ámbar: reparar en 4 semanas o pasa a rojo",
+      "texto": "En riesgo ámbar se identifican los daños, se ordena la sustitución, la zona afectada no se vuelve a cargar una vez retirada la carga y se repara cuanto antes. Si no se repara en 4 semanas, o la gravedad aumenta, pasa a riesgo rojo.",
+      "aplica_a": [
+        "puntal",
+        "larguero",
+        "celosía",
+        "bastidor"
+      ],
+      "severidad": "grave",
+      "estado": "sin_verificar",
+      "notas": "Resuelve el plazo del parámetro P-01 con una fuente pública (NTP 852); otras fuentes internas dicen 45 días o un mes. Severidad provisional del catálogo, no de la norma: pendiente de criterio GSA. NTP: guía técnica, no norma; contrastar con el texto de la norma."
+    },
+    {
+      "id": "ITE-027",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "4 Diseño (p. 3)",
+      "titulo": "Prolongación de bastidores sobre el último nivel",
+      "texto": "Los bastidores laterales exteriores se prolongan al menos 500 mm sobre el último nivel de carga y los interiores al menos 100 mm.",
+      "aplica_a": [
+        "bastidor",
+        "puntal"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar",
+      "notas": "Severidad provisional del catálogo, no de la norma: pendiente de criterio GSA. NTP: guía técnica, no norma; contrastar con el texto de la norma."
+    },
+    {
+      "id": "ITE-028",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "4 Diseño (p. 3)",
+      "titulo": "Holgura carga o mástil bajo vigas transversales superiores",
+      "texto": "Con vigas transversales superiores en los pasillos, la holgura vertical entre la carga o el mástil del equipo y la viga es de al menos 150 mm.",
+      "aplica_a": [
+        "viga transversal",
+        "pasillo"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar",
+      "notas": "Severidad provisional del catálogo, no de la norma: pendiente de criterio GSA. NTP: guía técnica, no norma; contrastar con el texto de la norma."
+    },
+    {
+      "id": "ITE-029",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "4 Diseño (pp. 3-4)",
+      "titulo": "Relación altura/anchura mayor de 10: unir estanterías",
+      "texto": "Las estanterías con relación altura/anchura superior a 10 se unen entre sí como seguridad adicional a la estabilidad transversal, con al menos dos distanciadores. Altura: último nivel de carga; anchura: la del bastidor (alineación simple) o los dos bastidores más el distanciador (doble).",
+      "aplica_a": [
+        "distanciador",
+        "bastidor"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar",
+      "notas": "Severidad provisional del catálogo, no de la norma: pendiente de criterio GSA. NTP: guía técnica, no norma; contrastar con el texto de la norma."
+    },
+    {
+      "id": "ITE-030",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "4 Diseño y Montaje (pp. 4-5)",
+      "titulo": "Fijación solo a la losa; no a paredes",
+      "texto": "Las estanterías se fijan únicamente a la losa, no a paredes, jácenas ni otras estructuras del edificio, salvo que el diseño lo prevea. Si hiciera falta, se evalúan las fuerzas aplicables y se informa al usuario.",
+      "aplica_a": [
+        "anclaje",
+        "placa base",
+        "solera"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar",
+      "notas": "Severidad provisional del catálogo, no de la norma: pendiente de criterio GSA. NTP: guía técnica, no norma; contrastar con el texto de la norma."
+    },
+    {
+      "id": "ITE-031",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "4 Diseño (p. 4)",
+      "titulo": "Pasillos de personas: anchura mínima de 1 m y separación de vehículos",
+      "texto": "Las zonas de paso de vehículos y de personas se diferencian cuando haga falta. La anchura mínima de los pasillos para personas es de 1 m, con cruces señalizados y visibilidad adecuada (espejos si hace falta).",
+      "aplica_a": [
+        "pasillo",
+        "señalización"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar",
+      "notas": "Severidad provisional del catálogo, no de la norma: pendiente de criterio GSA. NTP: guía técnica, no norma; contrastar con el texto de la norma."
+    },
+    {
+      "id": "ITE-032",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "4 Diseño (pp. 4-5)",
+      "titulo": "Pasillos de circulación de carretillas: márgenes sobre la carretilla o carga",
+      "texto": "En pasillos de doble circulación el ancho no es menor que el de la carretilla o carga mayor más 900 mm; en circulación única, más 600 mm; si además pasan personas, se añade un paso exclusivo de 1 m.",
+      "aplica_a": [
+        "pasillo"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar",
+      "notas": "Severidad provisional del catálogo, no de la norma: pendiente de criterio GSA. NTP: guía técnica, no norma; contrastar con el texto de la norma."
+    },
+    {
+      "id": "ITE-033",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "4 Diseño (p. 5)",
+      "titulo": "Túneles de paso: peatones separados y holgura de 500 mm",
+      "texto": "En túneles con carretillas hay zona peatonal diferenciada, los márgenes de 900 mm (doble) o 600 mm (única) y holgura de 500 mm sobre el mástil plegado. Los pasos para personas tienen el nivel superior cubierto con material resistente a la caída de mercancía.",
+      "aplica_a": [
+        "túnel",
+        "pasillo"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar",
+      "notas": "Severidad provisional del catálogo, no de la norma: pendiente de criterio GSA. NTP: guía técnica, no norma; contrastar con el texto de la norma."
+    },
+    {
+      "id": "ITE-034",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "4 Diseño (p. 4)",
+      "titulo": "Malla o panel ciego en caras posteriores junto a zonas de tránsito",
+      "texto": "En las caras posteriores de alineaciones simples que lindan con tránsito o puestos de trabajo se instalan mallas de cuadrícula adecuada o paneles ciegos con resistencia suficiente para evitar la caída de mercancía sobre personas.",
+      "aplica_a": [
+        "malla anticaída",
+        "alineación simple"
+      ],
+      "severidad": "grave",
+      "estado": "sin_verificar",
+      "notas": "Severidad provisional del catálogo, no de la norma: pendiente de criterio GSA. NTP: guía técnica, no norma; contrastar con el texto de la norma."
+    },
+    {
+      "id": "ITE-035",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "6 Iluminación (p. 8)",
+      "titulo": "Iluminación mínima de pasillos",
+      "texto": "Pasillos de uso exclusivo sin lectura: 50 lux a nivel de suelo, que se duplican si hay riesgo apreciable de caídas, choques u otros accidentes. Con lectura de atención visual baja: 100 lux. Debe haber alumbrado de emergencia suficiente.",
+      "aplica_a": [
+        "iluminación",
+        "pasillo"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar",
+      "notas": "Medida de lux la fija el inspector con luxómetro; el agente no la mide. Severidad provisional del catálogo, no de la norma: pendiente de criterio GSA. NTP: guía técnica, no norma; contrastar con el texto de la norma."
+    },
+    {
+      "id": "ITE-036",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "6 Mantenimiento (p. 7)",
+      "titulo": "Reparación tras golpe: elemento idéntico, nunca calor",
+      "texto": "Tras un golpe se repara o reemplaza el elemento deformado según los daños y se verifica la verticalidad. El elemento nuevo debe ser idéntico y nunca se aplica calor (soldadura), porque altera las características mecánicas del acero. Hasta repararla, la estantería se descarga y se deja fuera de servicio señalizada. Está desaconsejado usar elementos recuperados de otras estanterías.",
+      "aplica_a": [
+        "puntal",
+        "larguero",
+        "bastidor"
+      ],
+      "severidad": "grave",
+      "estado": "sin_verificar",
+      "notas": "Severidad provisional del catálogo, no de la norma: pendiente de criterio GSA. NTP: guía técnica, no norma; contrastar con el texto de la norma."
+    },
+    {
+      "id": "ITE-037",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "6 Mantenimiento (p. 8)",
+      "titulo": "Registro de anomalías y reparaciones",
+      "texto": "Todas las observaciones sobre el estado de estructuras y suelo se anotan en un registro con fecha, naturaleza de la anomalía, trabajos de restauración y su fecha, e información sobre las cargas.",
+      "aplica_a": [
+        "registro"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar",
+      "notas": "Severidad provisional del catálogo, no de la norma: pendiente de criterio GSA. NTP: guía técnica, no norma; contrastar con el texto de la norma."
+    },
+    {
+      "id": "ITE-038",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "6 Elementos de carga (p. 6)",
+      "titulo": "Paletas en mal estado y paletas de un solo uso",
+      "texto": "La paleta o contenedor en mal estado se retira del servicio, se señaliza como deficiente y se repara o destruye. Las paletas de tipo perdido solo se usan si el alvéolo tiene soportes estructurales diseñados para ello (travesaños, paneles, rejillas, bandejas).",
+      "aplica_a": [
+        "paleta",
+        "unidad de carga",
+        "travesaño"
+      ],
+      "severidad": "grave",
+      "estado": "sin_verificar",
+      "notas": "Criterios de daño de paleta (EN 15635 Anexo C): sin dato, ver R-017. Severidad provisional del catálogo, no de la norma: pendiente de criterio GSA. NTP: guía técnica, no norma; contrastar con el texto de la norma."
+    },
+    {
+      "id": "ITE-039",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "5 y 6 Preparación de pedidos (pp. 5-6)",
+      "titulo": "Prohibido subirse a las estanterías y elevar personas con carretilla",
+      "texto": "Está prohibido subirse por las estanterías o encima de ellas, y debe estar señalizado y recogido en los procedimientos. Elevar personas con carretilla está prohibido salvo las excepciones del Anexo II 3.1.b) del RD 1215/1997.",
+      "aplica_a": [
+        "estantería",
+        "uso"
+      ],
+      "severidad": "grave",
+      "estado": "sin_verificar",
+      "notas": "Severidad provisional del catálogo, no de la norma: pendiente de criterio GSA. NTP: guía técnica, no norma; contrastar con el texto de la norma."
+    },
+    {
+      "id": "ITE-040",
+      "norma": "FEM ERF Info 02 (2010)",
+      "apartado": "Racking is not lift truck-proof (p. 7)",
+      "titulo": "Condiciones para no considerar impacto de carretilla en el diseño",
+      "texto": "El diseño no incluye colisión de carretilla bajo estas condiciones: operadores formados, maniobrabilidad suficiente (anchura de pasillo y alvéolos), protectores libres en todas las esquinas de pasillos y pasos, PRSES nombrado, inspecciones sistemáticas con descarga inmediata en rojo, control del uso frente al manual y procedimiento de investigación de daños.",
+      "aplica_a": [
+        "uso",
+        "protección",
+        "PRSES"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar",
+      "notas": "Boletín informativo de la FEM: no es norma. Severidad provisional del catálogo, no de la norma: pendiente de criterio GSA. NTP: guía técnica, no norma; contrastar con el texto de la norma."
+    },
+    {
+      "id": "ITE-041",
+      "norma": "NTP 852 (INSST)",
+      "apartado": "6 Condiciones de explotación (p. 7)",
+      "titulo": "Pasillos libres y circulación sin carga elevada",
+      "texto": "Los pasillos de servicio, circulación y peatonales se mantienen libres. No se almacena en pasillos, ni siquiera de forma transitoria, y no se circula con la carga elevada. El acceso de personal ajeno se controla y solo entran trabajadores autorizados.",
+      "aplica_a": [
+        "pasillo",
+        "uso"
+      ],
+      "severidad": "informativa",
+      "estado": "sin_verificar",
+      "notas": "Severidad provisional del catálogo, no de la norma: pendiente de criterio GSA. NTP: guía técnica, no norma; contrastar con el texto de la norma."
     }
   ]
 }

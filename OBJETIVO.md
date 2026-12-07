@@ -17,6 +17,12 @@ Agente de oficina técnica de GSA para **sacar informes de inspección técnica 
 ## MVP
 Manuscrito PDF + fotos → datos que Dani confirma → comprobaciones automáticas → Excel → Word → PDF con costes del comercial y un plano con estanterías y daños.
 
+## Registro de inspecciones (ampliación 06/12/2026)
+Además de sacar cada informe, el sistema lleva el **registro local de todas las inspecciones** que entrega el inspector: cliente → nave → instalación → inspección → hallazgos. Sirve para el historial por instalación, el seguimiento de daños (ámbar con plazo de 4 semanas, rojos sin cerrar) y el aviso de próximas ITE. Sigue siendo un solo usuario (Dani), en local, y la carpeta de cada inspección sigue siendo la fuente de los archivos (ver `DECISIONES.md`, ADR-001).
+
+## Fichas por tipo de sistema (ampliación 07/12/2026)
+GSA aporta 20 maquetas de ficha (SYS-01..SYS-20: APR, compacta, push-back, shuttle, móvil, cantilever, picking, entreplantas, automatizados, APQ, depósitos, gases...). Todas comparten cabecera y 7 puntos comunes, y añaden puntos propios del sistema, con resultado OK / NC / NA / NV. Están en `fichas/fichas_sys.v0.1.json` y se guardan en el registro. **Solo SYS-01 tiene criterios en el catálogo (sin verificar).** Para los demás sistemas el agente rellena la ficha con lo observado y marca "sin criterio verificado"; para APQ, presión y gases no se aplican las normas de estanterías y se deriva a especialista.
+
 ## Reglas que no se negocian
 1. Un criterio normativo solo sale del catálogo, con su ID, norma, apartado y estado de verificación.
 2. El agente **nunca calcula cargas**. Sin datos fiables: "sin datos". Nunca se deduce por parecido con otro sistema.
@@ -26,7 +32,7 @@ Manuscrito PDF + fotos → datos que Dani confirma → comprobaciones automátic
 6. Las normas UNE y los datos de clientes no entran en el repo.
 
 ## Brújula
-Una idea entra solo si **acorta el camino de manuscrito a informe** o **hace más fiable el criterio normativo**.
+Una idea entra solo si **acorta el camino de manuscrito a informe**, **hace más fiable el criterio normativo** o **permite seguir las inspecciones ya hechas** (historial y alertas).
 
 Fuera de alcance por ahora: multiusuario, web pública, app para inspectores (GSA desarrolla su propia tablet), chat genérico, control de stock completo.
 

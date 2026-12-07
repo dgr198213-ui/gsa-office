@@ -1,4 +1,8 @@
-/** UNE 58014:2012, Tabla 1 — validaciones requeridas por situación. Determinista; sin LLM. */
+/**
+ * Tabla 1 de la UNE 58014:2012 — validaciones requeridas por situación. Determinista; sin LLM.
+ * ATENCIÓN: la UNE 58014:2012 está ANULADA desde el 09/04/2025 y sustituida por la UNE 58014:2025 (fichas UNE y BOE).
+ * Esta tabla NO se ha contrastado con la edición 2025: hay que revisarla con el texto vigente antes de emitir nada.
+ */
 export type Validacion = "estatica" | "montaje" | "documental" | "uso";
 
 export const SITUACIONES: Record<number, { nombre: string; validaciones: Validacion[]; nota?: string }> = {
@@ -23,10 +27,14 @@ export interface ResultadoValidacion {
   fuente: string;
 }
 
+export const AVISO_EDICION =
+  "Tabla basada en UNE 58014:2012 (anulada el 09/04/2025). La edición vigente es UNE 58014:2025: contrastar con ella antes de usar este resultado.";
+
 export function validacionesRequeridas(situacion: number, masDeUnAnio: boolean, usado = false): ResultadoValidacion {
   const s = SITUACIONES[situacion];
   if (!s) throw new Error(`Situación inválida: ${situacion} (1-11)`);
   const notas: string[] = [];
+  notas.push(AVISO_EDICION);
   if (s.nota) notas.push(s.nota);
   const experto = masDeUnAnio || usado;
   if (experto) notas.push("Para la validación de uso se requiere inspección por un experto (equipo usado o con más de 1 año).");
@@ -35,6 +43,6 @@ export function validacionesRequeridas(situacion: number, masDeUnAnio: boolean, 
     validaciones: s.validaciones,
     inspeccionExpertoObligatoria: experto,
     notas,
-    fuente: "UNE 58014:2012, Tabla 1 y apartados 6 y 8.4 (sin_verificar)",
+    fuente: "UNE 58014:2012 (ANULADA; vigente 2025), Tabla 1 y apartados 6 y 8.4 (sin_verificar)",
   };
 }

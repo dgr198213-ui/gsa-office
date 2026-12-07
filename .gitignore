@@ -13,3 +13,9 @@ __pycache__/
 *.pyc
 # Resultados de pruebas de modelos con datos locales
 evals/resultados/*.json
+
+# Registro local: datos de clientes, nunca al repo
+datos/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

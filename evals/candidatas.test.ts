@@ -22,8 +22,8 @@ describe("importador de candidatas del Notebook", () => {
   });
   it("las candidatas no entran al catálogo ni a la búsqueda del agente", () => {
     const antes = cargarCatalogo().reglas.length;
-    expect(antes).toBe(25);
-    expect(buscarReglas({ texto: "control producción fábrica" })).toHaveLength(0);
+    expect(antes).toBe(41);
+    expect(buscarReglas({ texto: "control producción fábrica" }).filter((r) => /producci[oó]n en f[aá]brica|FPC/i.test(r.texto))).toHaveLength(0);
   });
   it("rechaza un CSV sin las columnas esperadas", () => {
     expect(() => importarCandidatas("a,b\n1,2\n")).toThrow(/Falta la columna/);

@@ -14,6 +14,7 @@ import { emparejar } from "../lib/emparejado";
 import { Instalacion, calcularPendientes, comprobarCadena, CadenaCotas } from "./instalacion";
 import { evaluarInstalacion } from "./evaluacion";
 import { clasificarDeformacion, evaluarLarguero } from "../lib/clasificacion";
+import { plantillaFicha, resumirFicha, Resultado } from "../lib/fichas";
 
 export interface Herramienta<S extends z.ZodObject<z.ZodRawShape> = z.ZodObject<z.ZodRawShape>> {
   name: string;
@@ -125,6 +126,23 @@ export const HERRAMIENTAS = [
       soldadura_grieta: z.boolean().optional(),
     }),
     execute: (a) => evaluarLarguero(a),
+  }),
+  def({
+    name: "plantilla_ficha",
+    description: "Ficha de inspección de GSA para un tipo de sistema (SYS-01..SYS-20): campos de cabecera, 7 puntos comunes y los específicos del sistema, más aviso sobre si hay criterios verificados. No trae criterios normativos.",
+    inputSchema: z.object({ sistema: z.string().describe("SYS-01 (APR), SYS-02 (drive-in)... SYS-20") }),
+    execute: ({ sistema }) => plantillaFicha(sistema),
+  }),
+  def({
+    name: "resumir_ficha",
+    description: "Cuenta los puntos de una ficha por resultado (OK, NC, NA, NV) y avisa de lo que falta: puntos sin resultado, NC sin gravedad, evidencia u observación. No decide nada.",
+    inputSchema: z.object({
+      puntos: z.array(z.object({
+        n: z.number().int().positive(), resultado: Resultado.nullable(),
+        gravedad: z.string().nullable().optional(), observacion: z.string().nullable().optional(), evidencia: z.string().nullable().optional(),
+      })),
+    }),
+    execute: ({ puntos }) => resumirFicha(puntos),
   }),
 ];
 
