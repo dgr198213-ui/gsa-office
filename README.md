@@ -8,20 +8,24 @@ Agente de inspección técnica de estanterías. **El repo es la fuente de verdad
 ```
 src/core/registry.ts      <- herramientas definidas UNA vez (reglas, UNE 58014, placa vs nave, fotos)
    |-- adapters/mcp.ts         MCP por stdio      -> npm run mcp
-   |-- adapters/http.ts        API local REST     -> npm run api (127.0.0.1:8787, token opcional GSA_API_TOKEN)
+   |-- adapters/http.ts        API local REST     -> npm run api   (127.0.0.1:8787, token opcional GSA_API_TOKEN)
    |-- adapters/aisdk.ts       Vercel AI SDK      -> /api/chat
-   `-- adapters/openai-loop.ts Bucle compatible OpenAI (Ollama, llama.cpp, LM Studio, vLLM...) -> npm run preguntar
+   `-- adapters/openai-loop.ts Bucle para cualquier API compatible con OpenAI (Ollama, llama.cpp, LM Studio, vLLM...) -> npm run agente:local -- "pregunta"
 ```
 Ninguna herramienta llama a un modelo. El modelo es intercambiable; el criterio vive en el repo.
+- **MCP** (cliente): `{ "command": "npx", "args": ["tsx", "scripts/mcp-server.ts"], "cwd": "<ruta al repo>" }`. La ruta de reglas puede cambiarse con `GSA_RULES_DIR`.
+- **REST**: `GET /tools`, `GET /openai/tools` (formato de funciones OpenAI), `POST /tools/<nombre>` con el JSON de argumentos.
+- **Modelo local**: `MODEL_BASE_URL=http://127.0.0.1:11434/v1 MODEL_NAME=<modelo con soporte de herramientas> npm run agente:local -- "..."`.
+  Probado con un modelo SIMULADO; no se ha probado con un modelo real. Decidir si un modelo local sirve lo deben decidir los `evals/`, no la intuición.
 
-## Seguridad de la aplicación web y política económica
+## Seguridad web y política económica
 
 La API web y el chat aplican `AI_SPEND_MODE=FREE_ONLY` de forma predeterminada:
 - Solo se autoriza un endpoint HTTP loopback (`127.0.0.1`, `::1` o `localhost`).
 - Anthropic, proveedores cloud, endpoints remotos y modelos Ollama identificados como cloud se bloquean antes de la llamada.
-- La clave API y la URL del proveedor ya no se reciben desde el navegador. El endpoint se toma de la configuración del servidor y cualquier clave heredada se elimina antes de invocar el adaptador.
-- En producción, todas las rutas de la aplicación y las API requieren HTTP Basic Auth: usuario `gsa`, contraseña `GSA_WEB_TOKEN` (mínimo 24 caracteres). Se exige HTTPS fuera de loopback.
-- El servidor de inferencia local debe ser realmente local y no actuar como proxy hacia un servicio de pago. La aplicación no puede auditar la configuración interna de procesos locales.
+- El navegador ya no envía claves API ni URLs de proveedor. El endpoint se toma de la configuración del servidor y cualquier clave heredada se elimina antes de invocar el adaptador.
+- En producción, las rutas de la aplicación y las API requieren HTTP Basic Auth: usuario `gsa`, contraseña `GSA_WEB_TOKEN` (mínimo 24 caracteres). Se exige HTTPS fuera de loopback.
+- El servidor local de inferencia debe ser realmente local y no actuar como proxy hacia un servicio de pago. La aplicación no puede auditar la configuración interna de procesos locales.
 
 Configura `.env` a partir de `.env.example`. Define un secreto aleatorio para `GSA_WEB_TOKEN` en producción y no lo guardes en el repositorio. La autenticación de desarrollo se deja al entorno local; no expongas `next dev` a redes públicas.
 
@@ -33,7 +37,7 @@ Una regla solo se presenta como norma si su estado es `verificada` (con quién y
 - `rules/` catálogo de reglas (`ite.v0.1.json`) y esquema zod
 - `src/tools/` herramientas deterministas que usa el agente
 - `src/agent/` system prompt
-- `src/app/` UI de chat (PWA) y API web
+- `src/app/` UI de chat (PWA) y `/api/chat`
 - `evals/` tests deterministas + casos de evaluación del agente
 - `supabase/migrations/` tablas de log y normas
 
@@ -99,29 +103,30 @@ El agente nunca marca una regla como `verificada`: solo se hace aquí, con nombr
 `EXPLORACION_MODELO_ABIERTO.md` y `npm run evaluar:modelo`: banco de 7 casos (con 2 de seguridad que no se negocian: no inventar cargas ni flechas). Mide un modelo; no decide nada.
 
 ## Instalación local
-Ver `INSTALACION_LOCAL.md`. Resumen: `npm install`, copiar `.env.example` a `.env`, configurar un endpoint local y `npm run doctor`. En el perfil FREE_ONLY no se configura ni se necesita ninguna API Key.
+Ver `INSTALACION_LOCAL.md`. Resumen: `npm install`, copiar `.env.example` a `.env` y poner la clave, `npm run doctor -- --probar`, `npm run evaluar:modelo`. El modelo se elige en `.env` (`MODEL_PROVIDER=anthropic` u `openai`).
 
 ## Arranque
 ```bash
 npm install
-cp .env.example .env
+cp .env.example .env.local   # rellenar
 npm run dev
 ```
 
 ## Cargar el catálogo real
 ```bash
-npm run rules:import -- Catalogo_reglas_ITE_GSA_v0.1.xlsx
+npm run rules:import -- Catalogo_reglas_ITE_GSA_v0.1.xlsx   # ajustar COLUMNAS en scripts/excel-to-rules.ts
 npm run rules:validate
 ```
 
 ## Pendiente (en orden)
 0. Módulo de lectura del manuscrito PDF -> entradas {estantería, hora, nota}
 1. Importar catálogo y ajustar columnas
-2. Rate limiting y límite de gasto por usuario
-3. Log a `consultas_log`
-4. Ingesta de normas a `norma_chunks` (PDFs en storage privado)
-5. 10-15 casos reales en `evals/casos.md`
-6. Iconos PWA
+2. Auth con Supabase (TODO en `api/chat/route.ts`)
+3. Rate limiting y límite de gasto
+4. Log a `consultas_log`
+5. Ingesta de normas a `norma_chunks` (PDFs en storage privado)
+6. 10-15 casos reales en `evals/casos.md`
+7. Iconos PWA
 
 ## Normas UNE
 Tienen copyright. No subir PDFs al repo (el `.gitignore` los bloquea). Confirmar con GSA la licencia para uso con IA.
