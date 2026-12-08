@@ -8,6 +8,9 @@ export function assertFreeOnlyConfig(
   if (mode !== "FREE_ONLY") throw new Error("Modo económico no admitido: AI_SPEND_MODE debe ser FREE_ONLY.");
   if (config.proveedor !== "openai") throw new Error("Bloqueado por FREE_ONLY: los proveedores cloud/premium no están autorizados.");
   if (!config.model?.trim()) throw new Error("Falta MODEL_NAME para el modelo local.");
+  if (/(?:^|[-_:])cloud(?:$|[-_:])/i.test(config.model)) {
+    throw new Error("Bloqueado por FREE_ONLY: los modelos cloud no se consideran inferencia local gratuita.");
+  }
   if (!config.baseUrl) throw new Error("Falta MODEL_BASE_URL para el proveedor local.");
   let url: URL;
   try { url = new URL(config.baseUrl); } catch { throw new Error("MODEL_BASE_URL no es una URL válida."); }
