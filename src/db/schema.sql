@@ -16,7 +16,6 @@ CREATE TABLE IF NOT EXISTS nave (
   UNIQUE (cliente_id, nombre)
 );
 
--- Una instalación = conjunto de filas de una nave que se inspecciona junta.
 CREATE TABLE IF NOT EXISTS instalacion (
   id INTEGER PRIMARY KEY,
   nave_id INTEGER NOT NULL REFERENCES nave(id),
@@ -27,16 +26,16 @@ CREATE TABLE IF NOT EXISTS instalacion (
 CREATE TABLE IF NOT EXISTS inspeccion (
   id INTEGER PRIMARY KEY,
   instalacion_id INTEGER NOT NULL REFERENCES instalacion(id),
-  tipo_sistema TEXT NOT NULL DEFAULT 'SYS-01',  -- SYS-01..SYS-20 (maquetas de GSA)
-  referencia TEXT NOT NULL UNIQUE,            -- p. ej. metadatos.id del JSON de instalación
-  fecha TEXT NOT NULL,                        -- AAAA-MM-DD (fecha del levantamiento)
-  carpeta TEXT,                               -- ruta local de la carpeta de la inspección
+  tipo_sistema TEXT NOT NULL DEFAULT 'SYS-01',
+  referencia TEXT NOT NULL UNIQUE,
+  fecha TEXT NOT NULL,
+  carpeta TEXT,
   estado TEXT NOT NULL DEFAULT 'borrador'
     CHECK (estado IN ('borrador','pendiente_verificacion','revisada','informe_emitido')),
   revisado_por TEXT,
   fecha_revision TEXT,
-  proxima_ite TEXT,                           -- la fija una persona; el sistema solo avisa
-  datos_json TEXT,                            -- instalación v2.0 (solo SYS-01); NULL en otros sistemas
+  proxima_ite TEXT,
+  datos_json TEXT,
   CHECK (estado NOT IN ('revisada','informe_emitido') OR (revisado_por IS NOT NULL AND fecha_revision IS NOT NULL))
 );
 
@@ -54,41 +53,93 @@ CREATE TABLE IF NOT EXISTS hallazgo (
   foto_archivo TEXT,
   foto_hora TEXT,
   nota TEXT,
-  -- clasificación: la propone el código determinista; solo cuenta si 'confirmado_por' tiene nombre
   nivel_riesgo TEXT CHECK (nivel_riesgo IN ('verde','ambar','rojo','descargar_consultar','requiere_dato','evaluar_caso')),
-  reglas TEXT,                                 -- IDs del catálogo separados por coma
+  reglas TEXT,
   confirmado_por TEXT,
   fecha_confirmacion TEXT,
-  -- seguimiento del ámbar (plazo de 4 semanas) y cierre
   limite_reparacion TEXT,
   reparado_el TEXT
 );
-
 CREATE INDEX IF NOT EXISTS ix_hallazgo_inspeccion ON hallazgo(inspeccion_id);
 CREATE INDEX IF NOT EXISTS ix_hallazgo_riesgo ON hallazgo(nivel_riesgo);
 CREATE INDEX IF NOT EXISTS ix_inspeccion_fecha ON inspeccion(fecha);
 
--- Ficha de inspección: una por inspección, con los puntos de la maqueta de su sistema.
 CREATE TABLE IF NOT EXISTS ficha (
   inspeccion_id INTEGER PRIMARY KEY REFERENCES inspeccion(id) ON DELETE CASCADE,
-  cabecera_json TEXT,                          -- campos de cabecera tal como los rellena el inspector
-  conclusion TEXT,                             -- conclusión, limitaciones y derivación a especialista
+  cabecera_json TEXT,
+  conclusion TEXT,
   firmado_por TEXT,
   validado_por TEXT,
   fecha_validacion TEXT,
   CHECK (validado_por IS NULL OR (trim(validado_por) <> '' AND fecha_validacion IS NOT NULL))
 );
-
 CREATE TABLE IF NOT EXISTS punto_ficha (
   inspeccion_id INTEGER NOT NULL REFERENCES inspeccion(id) ON DELETE CASCADE,
   n INTEGER NOT NULL,
   texto TEXT NOT NULL,
-  resultado TEXT CHECK (resultado IN ('OK','NC','NA','NV')),   -- NULL = aún sin rellenar
-  gravedad TEXT,                               -- escala sin definir por GSA: texto libre
+  resultado TEXT CHECK (resultado IN ('OK','NC','NA','NV')),
+  gravedad TEXT,
   observacion TEXT,
-  evidencia TEXT,                              -- foto ID
+  evidencia TEXT,
   accion TEXT,
   responsable_plazo TEXT,
   PRIMARY KEY (inspeccion_id, n)
 );
 CREATE INDEX IF NOT EXISTS ix_punto_resultado ON punto_ficha(resultado);
+
+-- Memoria persistente de trabajo: independiente del navegador y del proveedor LLM.
+CREATE TABLE IF NOT EXISTS gsa_workspace (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  description TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  archived_at TEXT
+);
+CREATE TABLE IF NOT EXISTS gsa_work_session (
+  id TEXT PRIMARY KEY,
+  workspace_id TEXT NOT NULL REFERENCES gsa_workspace(id) ON DELETE CASCADE,
+  started_at TEXT NOT NULL,
+  ended_at TEXT,
+  status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','closed'))
+);
+CREATE INDEX IF NOT EXISTS ix_gsa_session_workspace ON gsa_work_session(workspace_id, started_at DESC);
+CREATE TABLE IF NOT EXISTS gsa_conversation_message (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  session_id TEXT NOT NULL REFERENCES gsa_work_session(id) ON DELETE CASCADE,
+  role TEXT NOT NULL CHECK (role IN ('system','user','assistant','tool')),
+  content TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  provider TEXT,
+  model TEXT,
+  metadata_json TEXT
+);
+CREATE INDEX IF NOT EXISTS ix_gsa_message_session ON gsa_conversation_message(session_id, id);
+CREATE TABLE IF NOT EXISTS gsa_work_task (
+  id TEXT PRIMARY KEY,
+  workspace_id TEXT NOT NULL REFERENCES gsa_workspace(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  description TEXT,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','in_progress','blocked','done','cancelled')),
+  priority INTEGER NOT NULL DEFAULT 3 CHECK (priority BETWEEN 1 AND 5),
+  due_at TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ix_gsa_task_workspace ON gsa_work_task(workspace_id, status, priority);
+CREATE TABLE IF NOT EXISTS gsa_work_decision (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  workspace_id TEXT NOT NULL REFERENCES gsa_workspace(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  content TEXT NOT NULL,
+  source TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ix_gsa_decision_workspace ON gsa_work_decision(workspace_id, created_at DESC);
+CREATE TABLE IF NOT EXISTS gsa_memory_value (
+  workspace_id TEXT NOT NULL REFERENCES gsa_workspace(id) ON DELETE CASCADE,
+  memory_key TEXT NOT NULL,
+  value_json TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (workspace_id, memory_key)
+);

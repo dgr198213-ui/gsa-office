@@ -4,7 +4,7 @@
 
 GSA Office se instalará en el PC Windows de la oficina técnica. Se abrirá mediante un acceso directo y solo escuchará en el propio ordenador. Los datos de trabajo y documentos permanecerán en el equipo. Las conexiones a proveedores de IA remotos serán opcionales y salientes.
 
-**Estado:** el repositorio contiene una aplicación Next.js y scripts de instalación/CLI. El arranque integrado, las rutas de datos definitivas y el backup automatizado están planificados, pero no deben considerarse terminados hasta probarlos en el PC de GSA.
+**Estado:** el repositorio contiene una aplicación Next.js y scripts de instalación/CLI. El arranque integrado, el backup automatizado, la ingesta documental y la memoria contextual completa aún requieren implementación y validación real en Windows.
 
 ## Requisitos actuales del repositorio
 
@@ -33,27 +33,30 @@ GSA Office se instalará en el PC Windows de la oficina técnica. Se abrirá med
 
 El lanzador de producción y el acceso directo aún requieren implementación y validación en Windows. El comando de desarrollo actual no equivale a una instalación de producción.
 
-## Ubicación de datos objetivo
+## Ubicación de datos
 
-Separar repositorio/código de los datos persistentes:
+En Windows, la ruta predeterminada de SQLite pasa a ser:
 
 ```text
-%LOCALAPPDATA%\\GSA Office\\
-  data\\
-    gsa.sqlite
-    documents\\originals\\
-    documents\\extracted\\
-    indexes\\
-    workspace\\
-  backups\\local\\
-  logs\\
+%LOCALAPPDATA%\\GSA Office\\data\\gsa.sqlite
 ```
 
-La ruta final será configurable. Antes de migrar una base existente desde `datos/gsa.sqlite`, crear una copia, verificarla y mantener el original hasta comprobar la migración. No borrar automáticamente datos anteriores.
+La variable `GSA_DB` permite definir una ruta explícita. En entornos de desarrollo no Windows se conserva `datos/gsa.sqlite`.
 
-## Persistencia y memoria
+El código y los datos persistentes se mantienen separados. Las bases antiguas no se borran ni se migran automáticamente: antes de migrar una base previa se debe crear una copia, verificarla y ejecutar un procedimiento explícito. No sobrescribir ni borrar automáticamente una base existente.
 
-Las conversaciones, expedientes, tareas, decisiones, documentos e índices deben quedar guardados localmente. La memoria no depende de la ventana del navegador ni de un proveedor de IA. El modelo puede cambiar sin perder el contexto persistido.
+## Persistencia y memoria — P1
+
+Se incorpora una capa SQLite independiente del proveedor LLM para guardar:
+
+- Espacios de trabajo.
+- Sesiones de trabajo y su estado.
+- Mensajes de conversación, rol, fecha y proveedor/modelo utilizado.
+- Tareas, prioridades y estado.
+- Decisiones registradas.
+- Valores de memoria estructurada por espacio de trabajo.
+
+La memoria se guarda de forma incremental. Cerrar el navegador o reiniciar el PC no elimina los registros. La interfaz todavía debe conectarse a estas funciones para ofrecer recuperación de sesión de extremo a extremo; esta fase implementa la base y las operaciones de persistencia, no declara terminada la experiencia visual.
 
 ## Copias de seguridad
 
