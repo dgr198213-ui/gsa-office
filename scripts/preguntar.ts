@@ -1,12 +1,12 @@
-/** Uso: npm run preguntar -- "tu pregunta"   (configura el modelo en .env: ver .env.example) */
+/** Uso: npm run preguntar -- "tu pregunta" (modo seguro: FREE_ONLY y modelo local). */
 import { cargarEnv } from "../src/lib/env";
 import { configDesdeEnv, ejecutar } from "../src/adapters/agente";
+import { assertFreeOnlyConfig } from "../src/lib/ai-policy";
 
 cargarEnv();
 const pregunta = process.argv.slice(2).join(" ");
 if (!pregunta) throw new Error('Escribe la pregunta: npm run preguntar -- "..."');
-const cfg = configDesdeEnv();
-if (!cfg.model) throw new Error("Falta MODEL_NAME en .env");
+const cfg = assertFreeOnlyConfig(configDesdeEnv());
 const r = await ejecutar({ ...cfg, pregunta });
 console.log(r.respuesta);
-console.error(`\n[modelo: ${cfg.model} · herramientas: ${r.traza.map((t) => t.herramienta).join(", ") || "ninguna"} · tokens: ${r.uso?.entrada ?? "?"} entrada / ${r.uso?.salida ?? "?"} salida]`);
+console.error(`\n[modelo local: ${cfg.model} · herramientas: ${r.traza.map((t) => t.herramienta).join(", ") || "ninguna"} · tokens: ${r.uso?.entrada ?? "?"} entrada / ${r.uso?.salida ?? "?"} salida]`);

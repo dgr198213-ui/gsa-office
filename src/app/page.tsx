@@ -9,7 +9,6 @@ import { InstalacionPanel } from "@/components/InstalacionPanel";
 import type { ConfigChatOverride, EstadoApp } from "@/components/types";
 
 type TabId = "chat" | "clasificador" | "placa" | "catalogo" | "instalacion";
-
 const TABS: { id: TabId; label: string; desc: string }[] = [
   { id: "chat", label: "Chat Agente", desc: "Consultas con IA y traza de herramientas" },
   { id: "clasificador", label: "Clasificador", desc: "Puntal, celosía y larguero (sin IA)" },
@@ -21,13 +20,7 @@ const TABS: { id: TabId; label: string; desc: string }[] = [
 export default function Page() {
   const [tab, setTab] = useState<TabId>("chat");
   const [estado, setEstado] = useState<EstadoApp | null>(null);
-  const [config, setConfig] = useState<ConfigChatOverride>({
-    usarPersonalizada: false,
-    proveedor: "openai",
-    baseUrl: "http://127.0.0.1:11434/v1",
-    model: "",
-    apiKey: "",
-  });
+  const [config, setConfig] = useState<ConfigChatOverride>({ usarPersonalizada: false, model: "" });
 
   useEffect(() => {
     fetch("/api/estado")
@@ -36,7 +29,6 @@ export default function Page() {
         setEstado(data);
         setConfig((prev) => ({
           ...prev,
-          baseUrl: data.modelo.baseUrl || prev.baseUrl,
           model: data.ollama.modelos[0] || (data.modelo.proveedor === "openai" ? data.modelo.model : ""),
         }));
       })
@@ -44,7 +36,7 @@ export default function Page() {
   }, []);
 
   const motorTexto = config.usarPersonalizada
-    ? `${config.proveedor}: ${config.model || "sin modelo"}`
+    ? `openai local: ${config.model || "sin modelo"}`
     : estado
       ? `${estado.modelo.proveedor}: ${estado.modelo.model}`
       : "Cargando…";
@@ -59,12 +51,8 @@ export default function Page() {
           </div>
           <div className="status-pills">
             {estado && (
-              <span
-                className={`pill-top ${estado.catalogo.verificadas === 0 ? "pill-top-warn" : "pill-top-ok"}`}
-                title="Las reglas sin verificar dejan los informes en BORRADOR"
-              >
-                Catálogo v{estado.catalogo.version}: {estado.catalogo.total} reglas ({estado.catalogo.verificadas}{" "}
-                verificadas)
+              <span className={`pill-top ${estado.catalogo.verificadas === 0 ? "pill-top-warn" : "pill-top-ok"}`} title="Las reglas sin verificar dejan los informes en BORRADOR">
+                Catálogo v{estado.catalogo.version}: {estado.catalogo.total} reglas ({estado.catalogo.verificadas} verificadas)
               </span>
             )}
             <span className="pill-top">{motorTexto}</span>
@@ -72,28 +60,14 @@ export default function Page() {
         </div>
         <nav className="tabs" aria-label="Módulos de inspección">
           {TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              className={`tab-btn ${tab === t.id ? "active" : ""}`}
-              onClick={() => setTab(t.id)}
-              title={t.desc}
-            >
+            <button key={t.id} type="button" className={`tab-btn ${tab === t.id ? "active" : ""}`} onClick={() => setTab(t.id)} title={t.desc}>
               {t.label}
             </button>
           ))}
         </nav>
       </header>
-
       <main className="main-area">
-        {tab === "chat" && (
-          <ChatPanel
-            estado={estado}
-            config={config}
-            onConfigChange={setConfig}
-            onAbrirTab={(destino) => setTab(destino)}
-          />
-        )}
+        {tab === "chat" && <ChatPanel estado={estado} config={config} onConfigChange={setConfig} onAbrirTab={(destino) => setTab(destino)} />}
         {tab === "clasificador" && <ClasificadorPanel />}
         {tab === "placa" && <PlacaUnePanel />}
         {tab === "catalogo" && <CatalogoPanel />}

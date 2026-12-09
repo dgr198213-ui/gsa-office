@@ -18,6 +18,17 @@ Ninguna herramienta llama a un modelo. El modelo es intercambiable; el criterio 
 - **Modelo local**: `MODEL_BASE_URL=http://127.0.0.1:11434/v1 MODEL_NAME=<modelo con soporte de herramientas> npm run agente:local -- "..."`.
   Probado con un modelo SIMULADO; no se ha probado con un modelo real. Decidir si un modelo local sirve lo deben decidir los `evals/`, no la intuición.
 
+## Seguridad web y política económica
+
+La API web y el chat aplican `AI_SPEND_MODE=FREE_ONLY` de forma predeterminada:
+- Solo se autoriza un endpoint HTTP loopback (`127.0.0.1`, `::1` o `localhost`).
+- Anthropic, proveedores cloud, endpoints remotos y modelos Ollama identificados como cloud se bloquean antes de la llamada.
+- El navegador ya no envía claves API ni URLs de proveedor. El endpoint se toma de la configuración del servidor y cualquier clave heredada se elimina antes de invocar el adaptador.
+- En producción, las rutas de la aplicación y las API requieren HTTP Basic Auth: usuario `gsa`, contraseña `GSA_WEB_TOKEN` (mínimo 24 caracteres). Se exige HTTPS fuera de loopback; el proxy inverso debe sobrescribir `X-Forwarded-Proto` y no aceptar ese encabezado sin validarlo.
+- El servidor local de inferencia debe ser realmente local y no actuar como proxy hacia un servicio de pago. La aplicación no puede auditar la configuración interna de procesos locales.
+
+Configura `.env` a partir de `.env.example`. Define un secreto aleatorio para `GSA_WEB_TOKEN` en producción y no lo guardes en el repositorio. La autenticación de desarrollo se deja al entorno local; no expongas `next dev` a redes públicas.
+
 ## Principio de diseño
 El LLM interpreta y redacta. Las reglas, búsquedas y cálculos son código determinista y versionado.
 Una regla solo se presenta como norma si su estado es `verificada` (con quién y cuándo).

@@ -16,19 +16,13 @@ export interface EstadoApp {
     clavePresente: boolean;
     error?: string;
   };
-  ollama: {
-    disponible: boolean;
-    modelos: string[];
-  };
+  ollama: { disponible: boolean; modelos: string[] };
   herramientas: { name: string; description: string }[];
 }
 
 export interface ConfigChatOverride {
   usarPersonalizada: boolean;
-  proveedor: Proveedor;
-  baseUrl: string;
   model: string;
-  apiKey: string;
 }
 
 export interface TrazaHerramienta {
