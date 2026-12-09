@@ -1,26 +1,36 @@
 /**
- * Registro local de inspecciones. SQLite en un único archivo (por defecto ./datos/gsa.sqlite, fuera de git).
- * Determinista: no llama a ningún modelo. Las confirmaciones las pone una persona.
+ * Registro local de inspecciones y base persistente de GSA Office.
+ * La ruta de producción en Windows vive fuera del repositorio y es configurable.
  */
 import Database from "better-sqlite3";
 import { readFileSync, mkdirSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { dirname, resolve, join } from "node:path";
+import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { Instalacion, type Instalacion as InstalacionT } from "../core/instalacion";
 import { clasificarDeformacion } from "../lib/clasificacion";
 import { plantillaFicha, resumirFicha, Resultado, normalizarSistema, type PuntoEstado, type ResumenFicha } from "../lib/fichas";
 
 const SCHEMA = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "schema.sql"), "utf8");
-
 export type Db = Database.Database;
 
-export function abrir(ruta = process.env.GSA_DB ?? "datos/gsa.sqlite"): Db {
+/** Ruta persistente por defecto; GSA_DB permite definir una ruta explícita. */
+export function rutaBaseDatos(): string {
+  if (process.env.GSA_DB?.trim()) return process.env.GSA_DB.trim();
+  if (process.env.LOCALAPPDATA) return join(process.env.LOCALAPPDATA, "GSA Office", "data", "gsa.sqlite");
+  if (process.platform === "win32") return join(homedir(), "AppData", "Local", "GSA Office", "data", "gsa.sqlite");
+  return "datos/gsa.sqlite";
+}
+
+export function abrir(ruta = rutaBaseDatos()): Db {
   if (ruta !== ":memory:") mkdirSync(dirname(resolve(ruta)), { recursive: true });
   const db = new Database(ruta);
   db.pragma("journal_mode = WAL");
+  db.pragma("foreign_keys = ON");
   const previa = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='inspeccion'").get();
   if (previa && !(db.prepare("PRAGMA table_info(inspeccion)").all() as { name: string }[]).some((c) => c.name === "tipo_sistema")) {
-    throw new Error("La base es de una versión anterior del esquema (sin tipo_sistema). Si aún no tiene datos reales, bórrala; si los tiene, hay que migrarla.");
+    db.close();
+    throw new Error("La base es de una versión anterior del esquema. No se ha modificado; realiza una copia y una migración explícita.");
   }
   db.exec(SCHEMA);
   return db;
@@ -36,7 +46,6 @@ function sumarDias(iso: string, dias: number): string {
 
 export interface ImportarOpciones { cliente: string; nave: string; instalacion: string; carpeta?: string }
 
-/** Importa una instalación v2.0 ya validada con zod. Reimportar la misma referencia se rechaza (no pisa datos). */
 export function importarInspeccion(db: Db, bruto: unknown, o: ImportarOpciones): number {
   const inst: InstalacionT = Instalacion.parse(bruto);
   const m = inst.metadatos;
@@ -47,14 +56,12 @@ export function importarInspeccion(db: Db, bruto: unknown, o: ImportarOpciones):
     const nav = db.prepare("SELECT id FROM nave WHERE cliente_id=? AND nombre=?").get(cli.id, o.nave) as { id: number };
     db.prepare("INSERT OR IGNORE INTO instalacion(nave_id,nombre) VALUES (?,?)").run(nav.id, o.instalacion);
     const ins = db.prepare("SELECT id FROM instalacion WHERE nave_id=? AND nombre=?").get(nav.id, o.instalacion) as { id: number };
-
     const estado = m.estado_revision === "revisado" ? "revisada" : m.estado_revision === "pendiente_verificacion_campo" ? "pendiente_verificacion" : "borrador";
     const r = db.prepare(
       `INSERT INTO inspeccion(instalacion_id,tipo_sistema,referencia,fecha,carpeta,estado,revisado_por,fecha_revision,datos_json)
        VALUES (?,'SYS-01',?,?,?,?,?,?,?)`,
     ).run(ins.id, m.id, m.fecha_levantamiento, o.carpeta ?? null, estado, m.revisado_por ?? null, m.fecha_revision ?? null, JSON.stringify(inst));
     const inspId = Number(r.lastInsertRowid);
-
     crearPuntosFicha(db, inspId, "SYS-01");
     const insH = db.prepare(
       `INSERT INTO hallazgo(inspeccion_id,fila,modulo,nivel,elemento,tipo,direccion,desviacion_mm,longitud_regla_mm,foto_archivo,foto_hora,nota,nivel_riesgo,reglas,limite_reparacion)
@@ -80,22 +87,16 @@ export function importarInspeccion(db: Db, bruto: unknown, o: ImportarOpciones):
 export function importarArchivo(db: Db, rutaJson: string, o: ImportarOpciones): number {
   return importarInspeccion(db, JSON.parse(readFileSync(rutaJson, "utf8")), o);
 }
-
-/** Una persona confirma la clasificación de un hallazgo. El sistema nunca lo hace por sí solo. */
 export function confirmarHallazgo(db: Db, hallazgoId: number, persona: string, fecha: string): void {
   if (!persona.trim()) throw new Error("La confirmación exige el nombre de quien confirma");
   const r = db.prepare("UPDATE hallazgo SET confirmado_por=?, fecha_confirmacion=? WHERE id=?").run(persona.trim(), fecha, hallazgoId);
   if (r.changes === 0) throw new Error(`Hallazgo inexistente: ${hallazgoId}`);
 }
-
 export function marcarReparado(db: Db, hallazgoId: number, fecha: string): void {
   const r = db.prepare("UPDATE hallazgo SET reparado_el=? WHERE id=?").run(fecha, hallazgoId);
   if (r.changes === 0) throw new Error(`Hallazgo inexistente: ${hallazgoId}`);
 }
-
 export interface Alerta { tipo: "ambar_vencido" | "ambar_proximo" | "rojo_sin_cerrar" | "ite_vencida" | "ite_proxima"; detalle: string; ref: string }
-
-/** Alertas a fecha `hoy`. Solo avisa; no decide ni cambia datos. */
 export function alertas(db: Db, hoy: string, diasAviso = 14): Alerta[] {
   const out: Alerta[] = [];
   const ambar = db.prepare(
@@ -112,17 +113,13 @@ export function alertas(db: Db, hoy: string, diasAviso = 14): Alerta[] {
      WHERE h.nivel_riesgo='rojo' AND h.reparado_el IS NULL`,
   ).all() as { id: number; fila: string; modulo: number; r: string }[];
   for (const x of rojos) out.push({ tipo: "rojo_sin_cerrar", detalle: `${x.r} fila ${x.fila} módulo ${x.modulo}: rojo sin reparación registrada`, ref: String(x.id) });
-  const ites = db.prepare(
-    `SELECT referencia r, proxima_ite p FROM inspeccion WHERE proxima_ite IS NOT NULL`,
-  ).all() as { r: string; p: string }[];
+  const ites = db.prepare(`SELECT referencia r, proxima_ite p FROM inspeccion WHERE proxima_ite IS NOT NULL`).all() as { r: string; p: string }[];
   for (const t of ites) {
     if (t.p < hoy) out.push({ tipo: "ite_vencida", detalle: `${t.r}: ITE prevista ${t.p}`, ref: t.r });
     else if (sumarDias(hoy, diasAviso * 2) >= t.p) out.push({ tipo: "ite_proxima", detalle: `${t.r}: ITE prevista ${t.p}`, ref: t.r });
   }
   return out;
 }
-
-/** Historial de una instalación, de la más reciente a la más antigua. */
 export function historial(db: Db, instalacionId: number) {
   return db.prepare(
     `SELECT i.id, i.referencia, i.fecha, i.estado,
@@ -130,20 +127,16 @@ export function historial(db: Db, instalacionId: number) {
      FROM inspeccion i LEFT JOIN hallazgo h ON h.inspeccion_id=i.id WHERE i.instalacion_id=? GROUP BY i.id ORDER BY i.fecha DESC`,
   ).all(instalacionId);
 }
-
 function crearPuntosFicha(db: Db, inspeccionId: number, sistema: string): void {
   const pl = plantillaFicha(sistema);
   db.prepare("INSERT INTO ficha(inspeccion_id) VALUES (?)").run(inspeccionId);
   const ins = db.prepare("INSERT INTO punto_ficha(inspeccion_id,n,texto) VALUES (?,?,?)");
   for (const p of pl.puntos) ins.run(inspeccionId, p.n, p.texto);
 }
-
 export interface NuevaFicha extends ImportarOpciones { sistema: string; referencia: string; fecha: string }
-
-/** Inspección de cualquier sistema SYS-01..20 solo con ficha (sin esquema de instalación). */
 export function crearInspeccionFicha(db: Db, o: NuevaFicha): number {
   const sistema = normalizarSistema(o.sistema);
-  plantillaFicha(sistema); // valida el sistema
+  plantillaFicha(sistema);
   const tx = db.transaction(() => {
     db.prepare("INSERT OR IGNORE INTO cliente(nombre) VALUES (?)").run(o.cliente);
     const cli = db.prepare("SELECT id FROM cliente WHERE nombre=?").get(o.cliente) as { id: number };
@@ -159,10 +152,7 @@ export function crearInspeccionFicha(db: Db, o: NuevaFicha): number {
   });
   return tx();
 }
-
 export interface DatosPunto { gravedad?: string; observacion?: string; evidencia?: string; accion?: string; responsable_plazo?: string }
-
-/** Registra el resultado de un punto de la ficha. Lo rellena una persona (o se propone y ella confirma). */
 export function registrarPunto(db: Db, inspeccionId: number, n: number, resultado: string, d: DatosPunto = {}): void {
   const res = Resultado.parse(resultado.toUpperCase());
   const r = db.prepare(
@@ -170,16 +160,12 @@ export function registrarPunto(db: Db, inspeccionId: number, n: number, resultad
   ).run(res, d.gravedad ?? null, d.observacion ?? null, d.evidencia ?? null, d.accion ?? null, d.responsable_plazo ?? null, inspeccionId, n);
   if (r.changes === 0) throw new Error(`No existe el punto ${n} en la inspección ${inspeccionId}`);
 }
-
 export function puntosFicha(db: Db, inspeccionId: number) {
   return db.prepare("SELECT * FROM punto_ficha WHERE inspeccion_id=? ORDER BY n").all(inspeccionId) as (PuntoEstado & { texto: string })[];
 }
-
 export function resumenFicha(db: Db, inspeccionId: number): ResumenFicha {
   return resumirFicha(puntosFicha(db, inspeccionId));
 }
-
-/** Cierre de la ficha: exige que todos los puntos tengan resultado y el nombre de quien valida. */
 export function validarFicha(db: Db, inspeccionId: number, persona: string, fecha: string): void {
   if (!persona.trim()) throw new Error("La validación exige el nombre de quien valida");
   const r = resumenFicha(db, inspeccionId);
