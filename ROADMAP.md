@@ -3,6 +3,7 @@
 | Fase | Contenido | Estado |
 |---|---|---|
 | 0 | Catálogo v0.2 (24 reglas, sin verificar), herramientas deterministas, emparejado de fotos por hora, placa vs nave, prototipo de plano (DXF) y cartel de carga (PDF), conectores MCP / API local / OpenAI-compatible | Hecha |
+| 1b | Generador DXF con hoja A4/A3/A2/A1, orientación automática y escala normalizada en layouts de papel (`npm run plano`) | Implementado; apertura y ploteo en AutoCAD de GSA pendientes |
 | 1a | Registro local SQLite: importar inspección confirmada, clasificación determinista de hallazgos, confirmación con nombre, historial y alertas (ámbar a 4 semanas, rojos sin cerrar, ITE próxima). CLI `npm run registro` | Hecha (rama `feat/registro-local`) |
 | 1 | Lector de manuscrito y croquis (cadenas de cotas con comprobación de sumas). Conjunto de casos de prueba con inspecciones reales | Falta material de GSA |
 | 2 | Informe completo con plantillas Word/Excel de GSA. Plano y cartel integrados | Falta material de GSA |
@@ -22,6 +23,12 @@ Decisión aprobada el 08/12/2026: GSA Office se instalará en un único PC Windo
 | L4 | Centro Documental: carga, originales, extracción, OCR, indexación y citas | Pendiente |
 | L5 | Memoria de trabajo/proyectos recuperable entre días | Pendiente |
 | L6 | AI Hub libre: credenciales protegidas, proveedores intercambiables, consumo visible y límites configurables | Pendiente |
+
+## Plano de implantación
+
+Las capas `GSA-*` son la convención del generador mientras GSA no defina un estándar de capas; una plantilla `.dwt` podrá añadirse después, pero no es obligatoria. El pilar se representa por su centro. La fila parte de su esquina de origen y el daño se ubica en el centro del módulo cuando no hay una coordenada más precisa. No se dibuja alzado hasta definir la cota cero. Los fabricantes se representan con la misma geometría general.
+
+Las cotas que no cierran o los datos que faltan se marcan para revisión; no se ajustan para encajar. El modelo usa milímetros a tamaño real y la hoja A4/A3/A2/A1 se resuelve en espacio papel. La escala automática elige la escala normalizada mayor que cabe; una escala forzada que no cabe se avisa. Véase ADR-005 en `DECISIONES.md`. La inspección en ezdxf pasó, pero falta la prueba en el AutoCAD instalado en GSA.
 
 ## Decisiones abiertas
 

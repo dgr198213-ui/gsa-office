@@ -66,3 +66,18 @@
 - Toda respuesta documental debe poder rastrearse al archivo y página/hoja de origen cuando exista evidencia.
 - La IA puede resumir y proponer, pero no convertir automáticamente una afirmación no verificada en regla técnica validada.
 - El sistema debe seguir permitiendo consultar y gestionar los datos locales aunque un proveedor remoto no esté disponible.
+
+## ADR-005 · Hoja en espacio papel con escala automática (09/12/2026)
+**Contexto.** El esquema de implantación debe salir en hojas A4, A3, A2 o A1 sin que la persona tenga que reescalar la geometría para hacerla caber.
+
+| Opción | Pros | Contras | Puntuación |
+|---|---|---|---|
+| A. Modelo 1:1 en mm + layout de papel con ventana a escala normalizada y texto de 2,5 mm en papel | Mantiene medidas reales; utiliza layouts de AutoCAD; ofrece impresión a escala | El texto del espacio modelo depende de la escala | 9/10 |
+| B. Reescalar la geometría para llenar la hoja | Sencillo | Las cotas dejan de ser reales | 1/10 |
+| C. Dibujar todo en espacio modelo con marco | Sin layouts | El marco debe escalarse manualmente | 3/10 |
+
+**Decisión.** A. La planta se dibuja a tamaño real en milímetros; la hoja se configura en espacio papel y la escala se elige entre escalas normalizadas.
+
+**Consecuencias.** Se usa A3 y orientación automática por defecto; se ofrecen A4, A3, A2 y A1, horizontal o vertical. La escala automática elige la mayor en la que cabe toda la planta, incluidas cotas y rótulos. Si se fuerza una escala que no cabe, se avisa y el cajetín lo indica. El texto se calcula para 2,5 mm en papel. Las medidas nunca se alteran para encajar el dibujo.
+
+**Validación pendiente.** La auditoría DXF y las pruebas geométricas pasan; falta abrir el archivo y confirmar layout, fuentes, cotas y ploteo en la versión de AutoCAD del PC de GSA.

@@ -21,7 +21,8 @@
     "evaluar:modelo": "tsx scripts/evaluar-modelo.ts",
     "preguntar": "tsx scripts/preguntar.ts",
     "doctor": "tsx scripts/doctor.ts",
-    "registro": "tsx scripts/registro.ts"
+    "registro": "tsx scripts/registro.ts",
+    "plano": "tsx scripts/plano.ts"
   },
   "dependencies": {
     "@ai-sdk/react": "3.0.345",

@@ -44,11 +44,12 @@ Todas en estado `sin_verificar`: alguien de GSA debe contrastarlas con la norma 
 La Tabla 1 de la UNE 58014 está como herramienta determinista (`src/lib/validacion.ts`).
 La severidad es del catálogo, no de la norma, salvo verde/ámbar/rojo (9.5).
 
-## Planos (prototipo)
-`planos/generar_plano.py` genera un esquema de implantación en DXF desde un JSON (estanterías, módulos, daños verde/ámbar/rojo con su foto).
-Es un esquema sin escala de edificio: no usa aún los bloques del plano maqueta (SP_80.dwg) ni parte del plano en papel del cliente.
-`pip install -r planos/requirements.txt && python planos/generar_plano.py planos/ejemplo.json salida.dxf salida.png`
-Pendiente: decidir DXF vs AutoCAD en el PC de GSA, y qué datos de ubicación toman los inspectores.
+## Plano de implantación (prototipo)
+`npm run plano -- planos/instalacion_ejemplo.json salida.dxf 20 --formato A3 --orientacion auto [--escala 200] [vista.png]`
+El modelo se dibuja a tamaño real en mm. El generador prepara layouts A4, A3, A2 o A1 con orientación automática y la escala normalizada más grande en la que cabe la planta. `--escala N` fuerza 1:N; si no cabe, el programa avisa y no deforma las medidas.
+El DXF incluye marco, cajetín, leyenda, escala gráfica y tabla resumida de hallazgos. Los textos se calculan para 2,5 mm en papel. Se conserva el estado BORRADOR hasta la revisión humana; las cotas no verificadas se marcan para revisar.
+Ejemplos: `planos/ejemplo.dxf` (A3), `planos/ejemplo_A4.dxf` (A4) y `planos/ejemplo_preview.png` (vista previa A3). Requiere Python y `pip install -r planos/requirements.txt`. Formato DXF R2013; la apertura y el ploteo final en AutoCAD de GSA siguen pendientes de validación.
+El esquema no es un plano de replanteo: no ajusta dimensiones para que encajen ni inventa alturas. No utiliza todavía bloques del plano maqueta ni sustituye el plano base del cliente.
 
 ## Carteles de carga (prototipo)
 `carteles/generar_cartel.py` genera un PDF A4 apaisado con normas de uso y cargas por nivel y por bastidor.
