@@ -6,11 +6,13 @@ import { ClasificadorPanel } from "@/components/ClasificadorPanel";
 import { PlacaUnePanel } from "@/components/PlacaUnePanel";
 import { CatalogoPanel } from "@/components/CatalogoPanel";
 import { InstalacionPanel } from "@/components/InstalacionPanel";
+import OfertasPage from "@/app/ofertas/page";
 import type { ConfigChatOverride, EstadoApp } from "@/components/types";
 
-type TabId = "chat" | "clasificador" | "placa" | "catalogo" | "instalacion";
+type TabId = "ofertas" | "chat" | "clasificador" | "placa" | "catalogo" | "instalacion";
 
 const TABS: { id: TabId; label: string; desc: string }[] = [
+  { id: "ofertas", label: "Configurador / Ofertas", desc: "Diseño de estanterías, BOM y oferta PDF/DXF" },
   { id: "chat", label: "Chat Agente", desc: "Consultas con IA y traza de herramientas" },
   { id: "clasificador", label: "Clasificador", desc: "Puntal, celosía y larguero (sin IA)" },
   { id: "placa", label: "Placa y UNE 58014", desc: "Placa vs nave y validaciones Tabla 1" },
@@ -19,7 +21,7 @@ const TABS: { id: TabId; label: string; desc: string }[] = [
 ];
 
 export default function Page() {
-  const [tab, setTab] = useState<TabId>("chat");
+  const [tab, setTab] = useState<TabId>("ofertas");
   const [estado, setEstado] = useState<EstadoApp | null>(null);
   const [config, setConfig] = useState<ConfigChatOverride>({
     usarPersonalizada: false,
@@ -86,6 +88,7 @@ export default function Page() {
       </header>
 
       <main className="main-area">
+        {tab === "ofertas" && <OfertasPage />}
         {tab === "chat" && (
           <ChatPanel
             estado={estado}
