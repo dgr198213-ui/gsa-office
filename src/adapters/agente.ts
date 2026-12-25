@@ -1,5 +1,6 @@
-/** Punto único para ejecutar el agente con el modelo elegido: Claude por API (anthropic) o cualquier API compatible con OpenAI. */
-import { ejecutarAgente as ejecutarOpenAI, type MensajeHistorial } from "./openai-loop";
+/** Punto único para ejecutar el agente: Claude, OpenAI Responses API oficial o APIs compatibles (Ollama/LM Studio...). */
+import { ejecutarAgente as ejecutarOpenAICompatible, type MensajeHistorial } from "./openai-loop";
+import { ejecutarAgenteResponses } from "./openai-responses";
 import { ejecutarAgenteAnthropic } from "./anthropic-loop";
 
 export type Proveedor = "openai" | "anthropic";
@@ -13,10 +14,24 @@ export interface ResultadoEjecucion {
 
 export async function ejecutar(o: OpcionesEjecutar): Promise<ResultadoEjecucion> {
   if ((o.proveedor ?? "openai") === "anthropic") {
-    if (!o.apiKey) throw new Error("Falta ANTHROPIC_API_KEY (ponla en el archivo .env, que no se sube al repositorio).");
+    if (!o.apiKey) throw new Error("Falta ANTHROPIC_API_KEY (configúrala en el entorno del servidor; no la subas al repositorio).");
     return ejecutarAgenteAnthropic({ apiKey: o.apiKey, model: o.model, pregunta: o.pregunta, historial: o.historial, baseUrl: o.baseUrl, maxPasos: o.maxPasos });
   }
-  return ejecutarOpenAI({ baseUrl: o.baseUrl ?? "http://127.0.0.1:11434/v1", model: o.model, apiKey: o.apiKey, pregunta: o.pregunta, historial: o.historial, maxPasos: o.maxPasos });
+
+  const baseUrl = o.baseUrl ?? "http://127.0.0.1:11434/v1";
+  let host = "";
+  try { host = new URL(baseUrl).hostname.toLowerCase(); } catch { throw new Error("MODEL_BASE_URL no es una URL válida."); }
+
+  // OpenAI oficial requiere Responses API; Ollama y servidores compatibles conservan Chat Completions.
+  if (host === "api.openai.com") {
+    return ejecutarAgenteResponses({
+      baseUrl, model: o.model, apiKey: o.apiKey, pregunta: o.pregunta,
+      historial: o.historial, maxPasos: o.maxPasos,
+      maxOutputTokens: Number(process.env.GSA_OPENAI_MAX_OUTPUT_TOKENS) || 1800,
+    });
+  }
+
+  return ejecutarOpenAICompatible({ baseUrl, model: o.model, apiKey: o.apiKey, pregunta: o.pregunta, historial: o.historial, maxPasos: o.maxPasos });
 }
 
 export function configDesdeEnv(env: Record<string, string | undefined> = process.env): Required<Pick<ConfigModelo, "proveedor" | "model">> & ConfigModelo {
